@@ -48,3 +48,39 @@ This prevents departments with associated users from being deleted accidentally.
 ## 5. Normalization
 
 The design separates department information from user information to reduce duplication and improve data consistency. The proposed structures support the principles of First, Second and Third Normal Forms.
+
+## 3. Locations
+
+**Purpose:** Stores university campus locations where reported issues can occur.
+
+| Attribute | Data Type | Constraints |
+|---|---|---|
+| location_id | INT UNSIGNED | PRIMARY KEY, AUTO_INCREMENT |
+| location_name | VARCHAR(120) | NOT NULL, UNIQUE |
+| campus_name | VARCHAR(100) | NOT NULL |
+| building_name | VARCHAR(100) | NOT NULL |
+| room_number | VARCHAR(30) | NULL |
+| location_type | ENUM('classroom', 'laboratory', 'office', 'library', 'restroom', 'lecture_hall', 'outdoor', 'other') | NOT NULL |
+| description | VARCHAR(255) | NULL |
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP |
+
+### Relationship
+
+Locations and Issues have a one-to-many relationship.
+
+- One location can have multiple reported issues.
+- Each issue belongs to one location.
+- Issues.location_id references Locations.location_id.
+
+### Referential Integrity
+
+The relationship will use:
+
+- ON UPDATE CASCADE
+- ON DELETE RESTRICT
+
+This prevents a location with associated issue records from being deleted accidentally.
+
+### Normalization
+
+Location information is stored independently to avoid repeatedly storing campus, building and room information in the Issues table.
