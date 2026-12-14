@@ -1,4 +1,4 @@
-# CampusFix – University Issue Reporting and Resolution Management System
+# CampusFix â€“ University Issue Reporting and Resolution Management System
 
 ## Project Information
 - Institution: The University of The Gambia
@@ -21,14 +21,17 @@ CampusFix is a university issue reporting and resolution management system. It p
 - Develop a dashboard using data inserted into the database.
 
 ## Project Structure
-- database/ – SQL scripts and database implementation.
-- erd/ – Entity Relationship Diagram.
-- dashboard/ – Dashboard files.
-- screenshots/ – Evidence of implementation and testing.
-- documentation/ – Project documentation and final report.
+- database/ â€“ SQL scripts and database implementation.
+- erd/ â€“ Entity Relationship Diagram.
+- dashboard/ â€“ Dashboard files.
+- screenshots/ â€“ Evidence of implementation and testing.
+- documentation/ â€“ Project documentation and final report.
+
+## Entity Relationship Diagram
+The editable Draw.io source is [`erd/CampusFix ERD.drawio`](erd/CampusFix%20ERD.drawio). Preview the complete diagram as [PNG](erd/campusfix_erd.png) or [SVG](erd/campusfix_erd.svg). It contains all nine entities and thirteen foreign-key relationships detailed in the [entity and attribute design](documentation/02_entity_attribute_design.md).
 
 ## Team Roles & Contributions
 To be completed with the actual contributions of both group members.
 
 ## Project Status
-Initial project setup.
+Requirements analysis, entity and attribute design, and the ERD are complete. SQL implementation, dashboard evidence and the final report remain in progress.

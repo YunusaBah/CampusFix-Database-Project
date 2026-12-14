@@ -136,20 +136,23 @@
 
 ## 10. Database Relationships
 
-| Parent Entity | Child Entity | Relationship |
-|---|---|---|
-| Departments | Users | One-to-Many |
-| Users | Issues | One-to-Many |
-| Locations | Issues | One-to-Many |
-| Categories | Issues | One-to-Many |
-| Issues | Assignments | One-to-Many |
-| Users | Assignments | One-to-Many |
-| Issues | Comments | One-to-Many |
-| Users | Comments | One-to-Many |
-| Issues | Status_History | One-to-Many |
-| Users | Status_History | One-to-Many |
-| Issues | Feedback | One-to-Zero-or-One |
-| Users | Feedback | One-to-Many |
+| Parent entity | Child entity | Foreign key in child | Parent participation | Child participation | Relationship meaning |
+|---|---|---|---|---|---|
+| Departments | Users | `Users.department_id` | Zero or many users | Exactly one department per user | A department has users; each user belongs to one department. |
+| Users (reporter) | Issues | `Issues.reporter_user_id` | Zero or many issues | Exactly one reporter per issue | A user reports issues. |
+| Locations | Issues | `Issues.location_id` | Zero or many issues | Exactly one location per issue | An issue occurs at one location. |
+| Categories | Issues | `Issues.category_id` | Zero or many issues | Exactly one category per issue | Each issue is classified under one category. |
+| Issues | Assignments | `Assignments.issue_id` | Zero or many assignments | Exactly one issue per assignment | An issue may have assignment history. |
+| Users (assignee) | Assignments | `Assignments.assigned_to_user_id` | Zero or many assignments | Exactly one assignee per assignment | A user receives assignments. |
+| Users (assigner) | Assignments | `Assignments.assigned_by_user_id` | Zero or many assignments | Exactly one assigner per assignment | A user creates assignments. |
+| Issues | Comments | `Comments.issue_id` | Zero or many comments | Exactly one issue per comment | An issue may have comments. |
+| Users (comment author) | Comments | `Comments.user_id` | Zero or many comments | Exactly one author per comment | A user writes comments. |
+| Issues | Status_History | `Status_History.issue_id` | Zero or many changes | Exactly one issue per change | An issue may have status history entries. |
+| Users (status changer) | Status_History | `Status_History.changed_by_user_id` | Zero or many changes | Exactly one user per change | A user records status changes. |
+| Issues | Feedback | `Feedback.issue_id` (UNIQUE) | Zero or one feedback record | Exactly one issue per feedback record | An issue may receive one feedback submission at most. |
+| Users (feedback author) | Feedback | `Feedback.user_id` | Zero or many submissions | Exactly one author per feedback record | A user submits feedback. |
+
+The Draw.io ERD shows these relationships with crow's-foot cardinality markers. The two `Users`–`Assignments` relationships have distinct roles because an assignment stores both the recipient and the person who created it. `Feedback.issue_id` is unique, which enforces the one-to-zero-or-one relationship from an issue to feedback.
 
 ## 11. Referential Integrity
 
