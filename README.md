@@ -1,37 +1,40 @@
-# CampusFix – University Issue Reporting and Resolution Management System
+# CampusFix — University Issue Reporting and Resolution Management System
 
-## Project Information
-- Institution: The University of The Gambia
-- Department: Computer Science
-- Course: Database Systems II
-- Database Management System: MySQL
-- Database Environment: phpMyAdmin
-- ERD Design Tool: Draw.io
-- Dashboard: HTML, CSS, JavaScript and Chart.js
+CampusFix is a Database Systems II project for The University of The Gambia. It stores campus maintenance reports, assignment history, discussion, status changes and reporter feedback in a normalized MySQL database.
 
-## Project Overview
-CampusFix is a university issue reporting and resolution management system. It provides a structured database for recording campus issues, categorizing reports, assigning responsible personnel, tracking issue progress and collecting feedback.
+## Project contents
 
-## Project Objectives
-- Design a normalized relational database.
-- Implement at least eight interconnected tables.
-- Perform CRUD operations using MySQL.
-- Implement SQL queries involving JOINs, aggregates and subqueries.
-- Demonstrate indexing and transaction management.
-- Develop a dashboard using data inserted into the database.
+- [`database/`](database/) — schema, sample data, CRUD examples, 18 operational queries, indexing and transaction examples.
+- [`erd/CampusFix ERD.drawio`](erd/CampusFix%20ERD.drawio) — editable ERD. Preview: [`campusfix_erd.png`](erd/campusfix_erd.png) or [`campusfix_erd.svg`](erd/campusfix_erd.svg).
+- [`dashboard/`](dashboard/) — static dashboard, live database export helper and snapshot data.
+- [`documentation/`](documentation/) — requirements, schema description, report source and presentation.
+- [`screenshots/`](screenshots/) — captured dashboard evidence and folders for remaining manual GUI captures.
 
-## Project Structure
-- database/ – SQL scripts and database implementation.
-- erd/ – Entity Relationship Diagram.
-- dashboard/ – Dashboard files.
-- screenshots/ – Evidence of implementation and testing.
-- documentation/ – Project documentation and final report.
+## Database workflow
 
-## Entity Relationship Diagram
-The editable Draw.io source is [`erd/CampusFix ERD.drawio`](erd/CampusFix%20ERD.drawio). Preview the complete diagram as [PNG](erd/campusfix_erd.png) or [SVG](erd/campusfix_erd.svg). It contains all nine entities and thirteen foreign-key relationships detailed in the [entity and attribute design](documentation/02_entity_attribute_design.md).
+The live database is `campusfix_db` on MySQL 9.6.0. Connect using the local MySQL login path `campusfix`; the password is not stored in this project. The one-time setup scripts are `01_create_database.sql`, `02_create_tables.sql`, and `03_insert_sample_data.sql`. **Do not replay these scripts against the populated database.**
 
-## Team Roles & Contributions
-To be completed with the actual contributions of both group members.
+Run demonstrations individually from the project root:
 
-## Project Status
-Requirements analysis, entity and attribute design, and the ERD are complete. SQL implementation, dashboard evidence and the final report remain in progress.
+```powershell
+Get-Content -Raw database/04_crud_operations.sql | mysql.exe --login-path=campusfix --database=campusfix_db
+Get-Content -Raw database/05_sql_queries.sql | mysql.exe --login-path=campusfix --database=campusfix_db
+```
+
+The indexing script adds `idx_issues_reported_at` once. The transaction script commits the documented completion for issue 11 and rolls back the issue 12 example. Regenerate the consolidated file with `./database/build_complete_sql.ps1`. `database/campusfix_complete.sql` is for a new, empty server only and must not be run against this populated database.
+
+## Static dashboard
+
+Refresh the actual database snapshot and view the dashboard with the instructions in [`dashboard/README.md`](dashboard/README.md). The refresh script uses the configured MySQL login path and writes no credentials to the JSON file.
+
+## Documentation
+
+Start with the [final report source](documentation/CampusFix_Final_Report.md) and [generated PDF](documentation/CampusFix_Final_Report.pdf), then review the [presentation outline](documentation/CampusFix_Presentation.md) and supporting design, query, indexing, transaction, dashboard, and team-contribution notes.
+
+## Current verified state
+
+Nine InnoDB tables and 11 triggers exist. The Phase A sample dataset was executed and verified. The transaction demonstration committed one resolved issue transition, so the current status-history count is 41 (the original sample-data count was 40). See the final report for exact current counts, runtime evidence, limitations, and screenshots still requiring manual capture.
+
+## Team roles and contributions
+
+Actual teammate identities and contributions have not been supplied. The documentation uses explicit placeholders; replace them with verified details before submission.

@@ -1,0 +1,191 @@
+{
+    "generatedAt":  "2026-12-16T18:03:43.0000000",
+    "source":  {
+                   "database":  "campusfix_db",
+                   "method":  "dashboard/export_dashboard_data.ps1 using the campusfix MySQL login path",
+                   "includesCredentials":  false
+               },
+    "metrics":  {
+                    "totalIssues":  20,
+                    "resolvedIssues":  11,
+                    "pendingIssues":  0,
+                    "inProgressIssues":  9,
+                    "registeredUsers":  30,
+                    "totalAssignments":  23,
+                    "averageFeedbackRating":  4.40
+                },
+    "issuesByStatus":  [
+                           {
+                               "status":  "submitted",
+                               "count":  0
+                           },
+                           {
+                               "status":  "acknowledged",
+                               "count":  0
+                           },
+                           {
+                               "status":  "in_progress",
+                               "count":  9
+                           },
+                           {
+                               "status":  "on_hold",
+                               "count":  0
+                           },
+                           {
+                               "status":  "resolved",
+                               "count":  11
+                           },
+                           {
+                               "status":  "closed",
+                               "count":  0
+                           },
+                           {
+                               "status":  "rejected",
+                               "count":  0
+                           }
+                       ],
+    "issuesByCategory":  [
+                             {
+                                 "category":  "Building Infrastructure",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Classroom Furniture",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Computer Equipment",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Electrical Fault",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Internet Connectivity",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Library Equipment",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Plumbing",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Projection Equipment",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Sanitation",
+                                 "count":  2
+                             },
+                             {
+                                 "category":  "Water Supply",
+                                 "count":  2
+                             }
+                         ],
+    "recentIssues":  [
+                         {
+                             "issueId":  20,
+                             "title":  "Water staining around Lecture Hall A ceiling",
+                             "reporter":  "Alieu Darboe",
+                             "category":  "Building Infrastructure",
+                             "location":  "Kanifing Campus / Academic Block / Lecture Hall A",
+                             "priority":  "high",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-16 08:10:00"
+                         },
+                         {
+                             "issueId":  19,
+                             "title":  "Library printer tray does not feed paper",
+                             "reporter":  "Haddy Bojang",
+                             "category":  "Library Equipment",
+                             "location":  "Faraba Campus / Main Library / Library Reading Hall",
+                             "priority":  "normal",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-15 11:30:00"
+                         },
+                         {
+                             "issueId":  18,
+                             "title":  "Waste collection point needs additional service",
+                             "reporter":  "Omar Jobe",
+                             "category":  "Sanitation",
+                             "location":  "Faraba Campus / Main Library / Library Reading Hall",
+                             "priority":  "normal",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-14 10:40:00"
+                         },
+                         {
+                             "issueId":  17,
+                             "title":  "Restroom flush valve is not closing",
+                             "reporter":  "Binta Njie",
+                             "category":  "Plumbing",
+                             "location":  "Faraba Campus / Student Centre / Dining Hall Restroom",
+                             "priority":  "normal",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-14 08:55:00"
+                         },
+                         {
+                             "issueId":  16,
+                             "title":  "Lecture Hall A chairs need tightening",
+                             "reporter":  "Modou Sanneh",
+                             "category":  "Classroom Furniture",
+                             "location":  "Kanifing Campus / Academic Block / Lecture Hall A",
+                             "priority":  "normal",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-13 13:00:00"
+                         },
+                         {
+                             "issueId":  15,
+                             "title":  "Water pump pressure fluctuates at Kanifing",
+                             "reporter":  "Fatou Sowe",
+                             "category":  "Water Supply",
+                             "location":  "Kanifing Campus / Maintenance Block / Water Pump Room",
+                             "priority":  "high",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-13 12:15:00"
+                         },
+                         {
+                             "issueId":  14,
+                             "title":  "Wi-Fi signal is weak in Computer Laboratory 1",
+                             "reporter":  "Ebrima Ceesay",
+                             "category":  "Internet Connectivity",
+                             "location":  "Faraba Campus / ICT Block / Computer Laboratory 1",
+                             "priority":  "normal",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-12 11:25:00"
+                         },
+                         {
+                             "issueId":  13,
+                             "title":  "Lights trip the circuit in Lecture Hall 1",
+                             "reporter":  "Mariama Bah",
+                             "category":  "Electrical Fault",
+                             "location":  "Faraba Campus / Academic Block A / Lecture Hall 1",
+                             "priority":  "urgent",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-12 10:10:00"
+                         },
+                         {
+                             "issueId":  12,
+                             "title":  "Laboratory desktop cannot connect to login screen",
+                             "reporter":  "Lamin Touray",
+                             "category":  "Computer Equipment",
+                             "location":  "Kanifing Campus / ICT Centre / Network Laboratory",
+                             "priority":  "high",
+                             "status":  "in_progress",
+                             "reportedAt":  "2026-12-11 09:35:00"
+                         },
+                         {
+                             "issueId":  11,
+                             "title":  "Projector image flickers during lectures",
+                             "reporter":  "Awa Jallow",
+                             "category":  "Projection Equipment",
+                             "location":  "Kanifing Campus / Academic Block / Lecture Hall A",
+                             "priority":  "normal",
+                             "status":  "resolved",
+                             "reportedAt":  "2026-12-11 08:20:00"
+                         }
+                     ]
+}

@@ -1,58 +1,53 @@
 # CampusFix Requirements Analysis
 
-## Project Title
-CampusFix – University Issue Reporting and Resolution Management System
+## Project context
 
-## Institution
-The University of The Gambia
+CampusFix is a University of The Gambia Database Systems II project. It models the reporting and resolution of maintenance and facilities issues across campus locations. This implementation is a relational database and static reporting dashboard, not a production ticketing application or authentication service.
 
-## Course
-Database Systems II
+## Problem statement
 
-## Project Overview
-CampusFix is a relational database system designed to
-manage campus-related issues reported by students and
-university staff.
+Facilities reports can be difficult to coordinate when their descriptions, locations, ownership and progress are scattered across informal channels. CampusFix provides structured records so a report can be classified, assigned to maintenance staff, tracked through status changes and reviewed after resolution.
 
-## Main Objectives
-1. Centralize campus issue records.
-2. Categorize reported issues.
-3. Record campus locations.
-4. Assign maintenance personnel.
-5. Track issue progress.
-6. Maintain comments and status history.
-7. Collect feedback.
-8. Generate reports and dashboard visualizations.
+## Objectives
 
-## System Users
-- Students
-- Lecturers/Staff
-- Maintenance Staff
+1. Store campus departments, users, locations, categories and reported issues in related tables.
+2. Preserve assignments and discussion as historical records.
+3. Track status transitions with database-generated history.
+4. Enforce valid user roles, referential integrity, one active assignment per issue, reporter-owned feedback and rating limits.
+5. Demonstrate CRUD, joins, aggregates, subqueries, indexing and transaction behavior.
+6. Summarize actual database records in a static dashboard.
 
-## Proposed Database Tables
-1. Users
-2. Departments
-3. Locations
-4. Categories
-5. Issues
-6. Assignments
-7. Comments
-8. Status_History
-9. Feedback
+## User groups
 
-## Technologies
-- MySQL 9.6
-- phpMyAdmin
-- Draw.io
-- HTML
-- CSS
-- JavaScript
-- Chart.js
+- Students can report issues and provide feedback on their own resolved issues.
+- Lecturers can create maintenance assignments and may report campus issues.
+- Maintenance staff receive assignments and contribute progress notes.
 
-## Project Scope
-This project focuses on relational database design,
-SQL implementation, data manipulation, optimization,
-transaction management and dashboard visualization.
+The schema stores user roles and names. Authentication, authorization APIs, password handling, notification delivery and mobile clients are outside this coursework implementation.
 
-Authentication, backend APIs and mobile applications
-are outside the project scope.
+## Functional requirements
+
+- Maintain departments, users, locations and issue categories.
+- Create issues with a reporter, location, category, priority, status and timestamps.
+- Assign a maintenance worker through a lecturer and retain completed/cancelled assignments.
+- Record comments and status history.
+- Permit one feedback record per resolved issue, submitted by the original reporter, with a rating from 1 to 5.
+- Provide operational queries and summary metrics.
+
+## Data and integrity requirements
+
+- Use nine interconnected InnoDB tables and foreign keys with RESTRICT deletion/update rules.
+- Use controlled ENUM values for roles, priority, status, assignment state and location type.
+- Use unique keys for emails, department/category names and codes, location identity, one active assignment per issue, and one feedback row per issue.
+- Use triggers to validate assignment roles, protect historical roles and terminal assignments, block user deletion, set resolution timestamps, create status history and enforce resolved-only feedback.
+
+## Quality requirements
+
+- Sample records are synthetic and use reserved `.example` email addresses.
+- SQL scripts use explicit insert columns and preserve foreign-key constraints.
+- The dashboard reads a snapshot exported from the local database and contains no credentials.
+- Reports distinguish measured results from design expectations and list missing manual evidence.
+
+## Scope boundaries
+
+This project demonstrates data modeling and database operations. It does not implement production identity verification, access control at an API boundary, real student accounts, live synchronization, or an online dashboard backend.

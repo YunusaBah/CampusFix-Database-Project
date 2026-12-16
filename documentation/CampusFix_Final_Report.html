@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>CampusFix Final Report</title><style>
+@page { size: A4; margin: 20mm 18mm 21mm; @bottom-right { content: "CampusFix  ·  " counter(page); color: #64736b; font: 8pt 'Segoe UI', sans-serif; } }
+* { box-sizing: border-box; } body { color: #1b2822; font: 10pt/1.52 'Segoe UI', Arial, sans-serif; }
+a { color: #175944; text-decoration: none; } .cover { min-height: 245mm; display:flex; flex-direction:column; justify-content:center; page-break-after:always; border-left: 9px solid #dca64d; padding: 18mm 15mm; background:linear-gradient(135deg,#f4f7f2 0%,#fff 75%); }
+.cover h1 { color:#123d32; font: 600 42pt/1.02 Georgia,serif; margin:0 0 10mm; } .cover h2 { color:#39745d; font:500 21pt/1.18 Georgia,serif; margin:0 0 5mm; } .cover h3 { color:#4f5e56; font-size:12pt; letter-spacing:.08em; text-transform:uppercase; margin:0 0 18mm; } .cover p { margin:2.5mm 0; } .cover blockquote { margin-top:15mm; border-top:1px solid #d9e2da; padding-top:5mm; color:#786749; font-size:9pt; }
+h1 { color:#123d32; font:600 25pt Georgia,serif; } h2 { color:#174a3b; font:600 17pt Georgia,serif; margin:10mm 0 3mm; page-break-after:avoid; } h3 { color:#254d3e; font-size:12pt; margin:7mm 0 2mm; page-break-after:avoid; } p { margin:2.3mm 0 3.5mm; } ul,ol { padding-left:7mm; } li { margin:1.1mm 0; }
+.table-wrap { overflow:visible; margin:4mm 0 6mm; } table { width:100%; border-collapse:collapse; font-size:8.5pt; page-break-inside:auto; } thead { display:table-header-group; } tr { page-break-inside:avoid; } th { color:#fff; background:#174a3b; text-align:left; } th,td { border:1px solid #dce4dd; padding:2.2mm 2.5mm; vertical-align:top; } tbody tr:nth-child(even) { background:#f4f7f3; }
+blockquote { margin:4mm 0; padding:3mm 5mm; border-left:3px solid #dba449; color:#627068; background:#f7f8f5; } code { font:8.5pt Consolas,monospace; color:#164d3b; background:#f0f4ef; padding:.3mm 1mm; } pre { padding:4mm; background:#f1f4f1; border:1px solid #dce4dd; white-space:pre-wrap; font:8pt/1.4 Consolas,monospace; page-break-inside:avoid; } img { display:block; max-width:100%; max-height:220mm; object-fit:contain; margin:5mm auto; } hr { border:0; border-top:1px solid #dce4dd; margin:7mm 0; }
+#table-of-contents + ol { columns:1; } #table-of-contents ~ ol { padding:5mm 6mm; border:1px solid #e0e7e0; background:#f7f9f6; } #table-of-contents ~ ol li { margin:2mm 0; }
+@media screen { body { max-width:900px; margin:24px auto; padding:0 28px; } .cover { min-height:800px; } }
+</style></head><body><section class="cover"><h1 id="campusfix">CampusFix</h1>
+<h2 id="university-issue-reporting-and-resolution-management-system">University Issue Reporting and Resolution Management System</h2>
+<h3 id="database-systems-ii-final-project-report">Database Systems II — Final Project Report</h3>
+<p><strong>Institution:</strong> The University of The Gambia <strong>Programme:</strong> School of Information Technology and Communication <strong>Course:</strong> Database Systems II <strong>Prepared by:</strong> [Insert verified student name and ID] <strong>Team member(s):</strong> [Insert verified teammate name(s) and ID(s)] <strong>Submission date:</strong> [Insert course submission date]</p>
+<blockquote><p>Replace the identity and contribution placeholders with verified student information before submission. Do not claim unverified team contributions.</p></blockquote></section><main><h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-introduction">Introduction</a></li>
+<li><a href="#2-background-and-problem-statement">Background and Problem Statement</a></li>
+<li><a href="#3-objectives-and-scope">Objectives and Scope</a></li>
+<li><a href="#4-requirements-and-features">Requirements and Features</a></li>
+<li><a href="#5-erd-and-database-design">ERD and Database Design</a></li>
+<li><a href="#6-tables-and-relationships">Tables and Relationships</a></li>
+<li><a href="#7-normalization">Normalization</a></li>
+<li><a href="#8-constraints-and-business-rules">Constraints and Business Rules</a></li>
+<li><a href="#9-sample-data">Sample Data</a></li>
+<li><a href="#10-crud-operations">CRUD Operations</a></li>
+<li><a href="#11-sql-query-collection">SQL Query Collection</a></li>
+<li><a href="#12-indexing-and-query-plans">Indexing and Query Plans</a></li>
+<li><a href="#13-transactions-and-acid">Transactions and ACID</a></li>
+<li><a href="#14-static-dashboard">Static Dashboard</a></li>
+<li><a href="#15-testing-and-verification">Testing and Verification</a></li>
+<li><a href="#16-team-roles-and-contributions">Team Roles and Contributions</a></li>
+<li><a href="#17-challenges-and-recommendations">Challenges and Recommendations</a></li>
+<li><a href="#18-conclusion">Conclusion</a></li>
+<li><a href="#19-references">References</a></li>
+<li><a href="#20-evidence-still-to-capture">Evidence Still to Capture</a></li>
+</ol>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>CampusFix is a relational database project for organizing university maintenance reports from first submission through assignment, progress updates, resolution and feedback. The implementation uses MySQL 9.6.0 and contains nine interconnected InnoDB tables, foreign keys, unique/check constraints, indexes and 11 triggers. A static dashboard presents an exported snapshot of actual database records.</p>
+<h2 id="2-background-and-problem-statement">2. Background and Problem Statement</h2>
+<p>Campus facilities issues such as damaged classroom furniture, unstable networks, electrical faults and water problems need clear ownership and progress records. When reports are distributed across informal channels, it is difficult to identify their location, category, assigned technician, current state or resolution history. CampusFix models those relationships in a structured database and provides queries for operational review.</p>
+<h2 id="3-objectives-and-scope">3. Objectives and Scope</h2>
+<p>The project objectives are to design a normalized schema; preserve relationships and historical records; enforce assignment, status and feedback rules; demonstrate CRUD, reporting queries, indexes and transaction behavior; and present real database summaries through a static dashboard.</p>
+<p>The deliverable is a database coursework system with read-only static reporting. It does not implement production user authentication, a REST API, role-based application authorization, notification delivery, or a continuously connected web application.</p>
+<h2 id="4-requirements-and-features">4. Requirements and Features</h2>
+<p>Users are represented as students, lecturers and maintenance staff. Reports reference a reporter, campus location and category. Lecturers create assignments for maintenance staff. Comments and status changes retain authorship. Feedback is allowed only after resolution and belongs to the original reporter. The database contains 11 triggers that validate role/history rules, create status events, set resolution timestamps and guard user/feedback operations.</p>
+<h2 id="5-erd-and-database-design">5. ERD and Database Design</h2>
+<p>The design has nine entities and 13 foreign-key relationships. The editable diagram is <code>erd/CampusFix ERD.drawio</code>.</p>
+<p><img src="../erd/campusfix_erd.png" alt="CampusFix entity relationship diagram"></p>
+<p>The two assignment relationships to <code>users</code> are role-specific: one identifies the maintenance recipient and one identifies the lecturer who created the assignment. The feedback relationship uses <code>(issue_id, user_id)</code> to reference <code>(issues.issue_id, issues.reporter_user_id)</code>.</p>
+<h2 id="6-tables-and-relationships">6. Tables and Relationships</h2>
+<div class="table-wrap"><table><thead><tr><th>Table</th><th>Role in the system</th></tr></thead><tbody>
+<tr><td><code>departments</code></td><td>Department lookup and user grouping</td></tr>
+<tr><td><code>users</code></td><td>Students, lecturers and maintenance personnel</td></tr>
+<tr><td><code>locations</code></td><td>Campus/building/room descriptions</td></tr>
+<tr><td><code>categories</code></td><td>Classification of maintenance reports</td></tr>
+<tr><td><code>issues</code></td><td>Report content, priority, current status and timestamps</td></tr>
+<tr><td><code>assignments</code></td><td>Assignment and reassignment history</td></tr>
+<tr><td><code>comments</code></td><td>Public and internal issue discussion</td></tr>
+<tr><td><code>status_history</code></td><td>Initial status and later status transitions</td></tr>
+<tr><td><code>feedback</code></td><td>One reporter rating/comment for a resolved issue</td></tr>
+</tbody></table></div>
+<p>Departments, locations and categories are parent/look-up entities. Users depend on departments. Issues depend on users, locations and categories. Assignments, comments, status history and feedback depend on issues and/or users. All 13 foreign keys use <code>ON DELETE RESTRICT</code> and <code>ON UPDATE RESTRICT</code>, protecting referenced and historical data.</p>
+<h2 id="7-normalization">7. Normalization</h2>
+<p>The design separates repeating descriptive data into departments, users, locations and categories. Issues reference those records rather than copying their names. Assignments, comments and status history are one-to-many child records, avoiding repeating groups in the issue row. Optional one-per-issue feedback has a separate table and unique issue key. Each table has a single-column primary key; non-key fields describe their row. These choices support an intended Third Normal Form design and reduce update anomalies.</p>
+<h2 id="8-constraints-and-business-rules">8. Constraints and Business Rules</h2>
+<ul>
+<li>Controlled ENUM columns constrain user roles, issue priority/status, assignment state and location type.</li>
+<li>Unique constraints protect user email, department/category identifiers and location identity.</li>
+<li><code>active_issue_id</code> is generated for <code>assigned</code> or <code>accepted</code> assignments and uniquely indexed, allowing only one active assignment per issue while preserving completed/cancelled history.</li>
+<li>Assignment insert/update triggers require a maintenance worker as recipient and lecturer as creator.</li>
+<li>A trigger prevents changing completed/cancelled assignment status; a user-delete trigger requires deactivation instead of deletion.</li>
+<li>Feedback has a rating <code>CHECK</code> from 1 to 5, unique <code>issue_id</code>, a composite reporter foreign key and a resolved-status trigger.</li>
+<li>Issue status changes require <code>@campusfix_changed_by_user_id</code>; an AFTER trigger writes history within the same transaction. Issue inserts create an initial event attributed to the reporter.</li>
+<li>Resolution triggers populate <code>resolved_at</code> when an issue enters resolved status.</li>
+</ul>
+<h2 id="9-sample-data">9. Sample Data</h2>
+<p>The one-time sample script contains realistic synthetic scenarios on Faraba and Kanifing campuses. Names are sample data and all emails use the reserved <code>.example</code> domain. The script ran against a verified empty database and committed successfully. Initial actual row counts were:</p>
+<div class="table-wrap"><table><thead><tr><th>Table</th><th>Sample rows</th></tr></thead><tbody>
+<tr><td>departments</td><td>10</td></tr>
+<tr><td>users</td><td>30</td></tr>
+<tr><td>locations</td><td>10</td></tr>
+<tr><td>categories</td><td>10</td></tr>
+<tr><td>issues</td><td>20</td></tr>
+<tr><td>assignments</td><td>23</td></tr>
+<tr><td>comments</td><td>40</td></tr>
+<tr><td>status_history</td><td>40</td></tr>
+<tr><td>feedback</td><td>10</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>193</strong></td></tr>
+</tbody></table></div>
+<p>The subsequent COMMIT demonstration resolved issue 11 and generated one additional history event. Current status-history count is therefore 41; no sample rows were deleted.</p>
+<h2 id="10-crud-operations">10. CRUD Operations</h2>
+<p><code>database/04_crud_operations.sql</code> creates a temporary projector issue using existing valid parent records, adds a role-valid temporary assignment, reads it with reporter/location/category/assignment joins, updates priority and status, and reads both trigger-generated history rows. It rolls back the issue, assignment and history. The DELETE demonstration creates a unique, unreferenced temporary location, deletes only that row and commits. The runtime script completed with exit code 0; the rolled-back issue count and post-delete location count were both zero. User deletion is intentionally not attempted because a trigger requires deactivation.</p>
+<h2 id="11-sql-query-collection">11. SQL Query Collection</h2>
+<p><code>database/05_sql_queries.sql</code> contains 18 read-only queries, exceeding the minimum requirement. They include five-table issue/assignment joins, active maintenance workload, status/category/location aggregates, average feedback, resolution durations, newest reports with <code>ORDER BY/LIMIT</code>, urgent open issues, two average-based subqueries, comments and history timelines, assignment outcomes and issues without active assignments. The full query script ran against the live database with exit code 0.</p>
+<h2 id="12-indexing-and-query-plans">12. Indexing and Query Plans</h2>
+<p>Existing indexes cover reporter/date, status/date, location, category, assignment issue history and recipient/status, comment issue/time, and status-history issue/time patterns. Inspection showed no index begins with <code>issues.reported_at</code>, which the global recent-issues feed orders by. <code>database/06_indexing.sql</code> added the nonredundant <code>idx_issues_reported_at</code> index.</p>
+<p>The observed baseline <code>EXPLAIN</code> used a table scan and sort (estimated 21 rows, cost 2.35). After index creation the optimizer retained the same plan and estimated cost because only 20 issues exist. A forced plan demonstrated a reverse scan on <code>idx_issues_reported_at</code> (estimated 10 rows, cost 3.1). The result establishes index usability, not measured latency improvement. The index adds storage and write-maintenance cost; larger production-sized data should be benchmarked before adding further indexes.</p>
+<h2 id="13-transactions-and-acid">13. Transactions and ACID</h2>
+<p><code>database/07_transactions.sql</code> demonstrates an actual COMMIT and ROLLBACK. The committed transaction moved issue 11 from <code>in_progress</code> to <code>resolved</code>, the trigger populated <code>resolved_at</code> and inserted a status-history event, and assignment 14 changed from <code>assigned</code> to <code>completed</code>. Both related changes persisted.</p>
+<p>The rollback transaction attempted to change issue 12 to <code>acknowledged</code>, raise its priority, and move assignment 15 to <code>accepted</code>. After rollback, issue 12 remained <code>in_progress</code> with <code>high</code> priority, assignment 15 remained <code>assigned</code>, and its history count remained two. The trigger-created status event was rolled back with the issue update.</p>
+<p>InnoDB transaction boundaries demonstrate atomicity of related work, consistency through constraints and triggers, isolation of uncommitted changes, and durability after COMMIT.</p>
+<h2 id="14-static-dashboard">14. Static Dashboard</h2>
+<p>The dashboard in <code>dashboard/</code> contains key metrics, two Chart.js visualizations (issues by status and by category), a searchable/filterable recent-issues table and a snapshot timestamp. The browser loads <code>dashboard/data/dashboard_data.json</code>; the PowerShell export helper queries MySQL using the configured login path. No credential appears in the dashboard files.</p>
+<p>The verified snapshot reports 20 total issues, 11 resolved, 0 pending, 9 in progress, 30 registered users, 23 total assignment records and 4.40 average feedback. Pending is defined as submitted, acknowledged or on hold. Status counts and category counts each sum to 20. The dashboard is static; the user must re-run the export helper to refresh data.</p>
+<p><img src="../screenshots/dashboard/campusfix_dashboard.png" alt="CampusFix dashboard captured from the static page"></p>
+<h2 id="15-testing-and-verification">15. Testing and Verification</h2>
+<div class="table-wrap"><table><thead><tr><th>Verification</th><th>Actual result</th></tr></thead><tbody>
+<tr><td>MySQL version/database</td><td>MySQL 9.6.0, <code>campusfix_db</code></td></tr>
+<tr><td>Tables and engine</td><td>Exactly nine approved tables; InnoDB</td></tr>
+<tr><td>Triggers</td><td>11 remain present</td></tr>
+<tr><td>Initial sample script</td><td>Exit 0; expected counts 10/30/10/10/20/23/40/40/10</td></tr>
+<tr><td>CRUD demonstration</td><td>Exit 0; temporary issue rolled back; disposable location deleted</td></tr>
+<tr><td>Operational query collection</td><td>18 queries; script exit 0</td></tr>
+<tr><td>Index script</td><td>Exit 0; index created; actual EXPLAIN plans recorded above</td></tr>
+<tr><td>Transaction script</td><td>Exit 0; issue 11 completion committed; issue 12 changes rolled back</td></tr>
+<tr><td>Foreign-key/business-rule audit</td><td>Zero orphan or rule violations in the checks run</td></tr>
+<tr><td>Dashboard export</td><td>JSON generated from live MySQL data; metrics/status/category totals reconcile</td></tr>
+<tr><td>Dashboard JavaScript</td><td><code>node --check</code> passed</td></tr>
+<tr><td>Consolidated setup file</td><td>Generated from the seven canonical components; static review only, not executed against the populated database because setup and sample-data sections are one-time operations</td></tr>
+</tbody></table></div>
+<p>Current live counts after all demonstrations:</p>
+<div class="table-wrap"><table><thead><tr><th>Table</th><th>Current rows</th></tr></thead><tbody>
+<tr><td>departments</td><td>10</td></tr>
+<tr><td>users</td><td>30</td></tr>
+<tr><td>locations</td><td>10</td></tr>
+<tr><td>categories</td><td>10</td></tr>
+<tr><td>issues</td><td>20</td></tr>
+<tr><td>assignments</td><td>23</td></tr>
+<tr><td>comments</td><td>40</td></tr>
+<tr><td>status_history</td><td>41</td></tr>
+<tr><td>feedback</td><td>10</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>194</strong></td></tr>
+</tbody></table></div>
+<p>No sample-data script was rerun after its first successful commit. The CRUD issue insert was rolled back. The indexing script added one index. The transaction script made one intentional issue/assignment completion update and rolled back its second example.</p>
+<h2 id="16-team-roles-and-contributions">16. Team Roles and Contributions</h2>
+<p>Verified teammate names, student IDs and contribution records were not present in the repository. This report therefore does not assign individual credit. Complete <code>documentation/06_team_roles_contributions.md</code> with the team&#x27;s confirmed names, roles and evidence before submission.</p>
+<h2 id="17-challenges-and-recommendations">17. Challenges and Recommendations</h2>
+<p>The project needed careful ordering around trigger-generated status-history records, the assignment role checks and feedback eligibility. One-time setup/sample/index scripts must not be replayed against the populated database. The measured index example also shows why plan output on a tiny dataset should not be presented as a performance gain.</p>
+<p>Recommended next steps are to capture the required phpMyAdmin and query screenshots, add verified team details, test with a larger workload for query-plan comparison, and build an authenticated application layer before any real student data is used. Backups, access control, privacy review and recovery procedures would be required for production deployment.</p>
+<h2 id="18-conclusion">18. Conclusion</h2>
+<p>CampusFix demonstrates a normalized relational design with nine interconnected InnoDB tables, constraints and triggers; a synthetic sample dataset; CRUD and SQL reporting examples; index analysis; transaction commit/rollback behavior; and a static snapshot dashboard. Runtime checks confirmed the actual records and business-rule checks described here. Remaining submission work is chiefly manual evidence capture and verified team information.</p>
+<h2 id="19-references">19. References</h2>
+<ul>
+<li>MySQL 9.6 Reference Manual, <a href="https://dev.mysql.com/doc/refman/9.6/en/create-index.html">CREATE INDEX</a>.</li>
+<li>MySQL 9.6 Reference Manual, <a href="https://dev.mysql.com/doc/refman/9.6/en/innodb-transaction-model.html">InnoDB transaction model</a>.</li>
+<li>Chart.js documentation, <a href="https://www.chartjs.org/docs/latest/getting-started/installation.html">Installation and CDN usage</a>.</li>
+<li>Project schema, constraints and triggers: <code>database/02_create_tables.sql</code>.</li>
+<li>Entity-relationship source: <code>erd/CampusFix ERD.drawio</code>.</li>
+</ul>
+<h2 id="20-evidence-still-to-capture">20. Evidence Still to Capture</h2>
+<p>The environment contains a genuine dashboard screenshot and an ERD export. It did not provide a phpMyAdmin session or GUI capture of the terminal/SQL client, so do not present fabricated screenshots for those items. Before submission, capture genuine images of the database/table list and records, CRUD/query output, index/EXPLAIN and COMMIT/ROLLBACK in the actual tool used by the team. Store them in <code>screenshots/database/</code> and <code>screenshots/queries/</code>.</p></main></body></html>
