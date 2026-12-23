@@ -52,7 +52,7 @@ CREATE TABLE Users (
   last_name VARCHAR(50) NOT NULL,
   email VARCHAR(120) NOT NULL,
   phone VARCHAR(20) NULL,
-  role ENUM('student', 'lecturer', 'maintenance_staff') NOT NULL,
+  role ENUM('student', 'admin', 'maintenance_staff') NOT NULL,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT pk_users PRIMARY KEY (user_id),
@@ -234,9 +234,9 @@ BEGIN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'assigned_to_user_id must reference maintenance_staff';
   END IF;
-  IF v_assigner_role IS NULL OR v_assigner_role <> 'lecturer' THEN
+  IF v_assigner_role IS NULL OR v_assigner_role <> 'admin' THEN
     SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'assigned_by_user_id must reference lecturer';
+      SET MESSAGE_TEXT = 'assigned_by_user_id must reference admin';
   END IF;
 END$$
 
@@ -256,9 +256,9 @@ BEGIN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'assigned_to_user_id must reference maintenance_staff';
   END IF;
-  IF v_assigner_role IS NULL OR v_assigner_role <> 'lecturer' THEN
+  IF v_assigner_role IS NULL OR v_assigner_role <> 'admin' THEN
     SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'assigned_by_user_id must reference lecturer';
+      SET MESSAGE_TEXT = 'assigned_by_user_id must reference admin';
   END IF;
 END$$
 
@@ -272,7 +272,7 @@ BEGIN
       SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Cannot change role: user has assignment history as assignee';
     END IF;
-    IF NEW.role <> 'lecturer'
+    IF NEW.role <> 'admin'
        AND EXISTS (SELECT 1 FROM Assignments WHERE assigned_by_user_id = OLD.user_id) THEN
       SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Cannot change role: user has assignment history as assigner';
