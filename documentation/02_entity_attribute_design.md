@@ -5,7 +5,7 @@
 | Table | Purpose | Important attributes |
 |---|---|---|
 | `departments` | Academic/administrative units | `department_id`, unique name and code |
-| `users` | Students, lecturers and maintenance workers | `user_id`, `department_id`, unique email, role, `is_active` |
+| `users` | Students, admins and maintenance workers | `user_id`, `department_id`, unique email, role, `is_active` |
 | `locations` | Campus places where issues occur | campus, building, location name, room and type |
 | `categories` | Issue classifications | unique category name/code, active flag |
 | `issues` | Reports and current state | reporter, location, category, title, priority, status, timestamps |
@@ -24,7 +24,7 @@
 | Categories | Issues | One category to zero or many issues | Issue has one category |
 | Issues | Assignments | One issue to zero or many assignment history rows | Assignment belongs to one issue |
 | Users (assignee) | Assignments | One user to zero or many assignments | Recipient role must be maintenance_staff |
-| Users (assigner) | Assignments | One user to zero or many assignments | Creator role must be lecturer |
+| Users (assigner) | Assignments | One user to zero or many assignments | Creator role must be admin |
 | Issues | Comments | One issue to zero or many comments | Comment belongs to one issue |
 | Users (author) | Comments | One user to zero or many comments | Comment has one author |
 | Issues | Status_History | One issue to one or many history rows | Trigger creates initial row and transition rows |
@@ -42,7 +42,7 @@ Every table has a single-column primary key. Non-key attributes describe the row
 
 ## Constraints and controlled values
 
-- User role: `student`, `lecturer`, `maintenance_staff`.
+- User role: `student`, `admin`, `maintenance_staff`.
 - Issue priority: `low`, `normal`, `high`, `urgent`.
 - Issue status: `submitted`, `acknowledged`, `in_progress`, `on_hold`, `resolved`, `closed`, `rejected`.
 - Assignment state: `assigned`, `accepted`, `completed`, `cancelled`.
