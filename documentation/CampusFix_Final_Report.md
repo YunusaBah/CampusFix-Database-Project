@@ -177,7 +177,19 @@ No sample-data script was rerun after its first successful commit. The CRUD issu
 
 ## 16. Team Roles and Contributions
 
-Verified teammate names, student IDs and contribution records were not present in the repository. This report therefore does not assign individual credit. Complete `documentation/06_team_roles_contributions.md` with the team's confirmed names, roles and evidence before submission.
+The project was completed collaboratively by two students. Yunusa Bah initiated CampusFix by proposing the system concept and coordinating its initial direction. Both members shared substantial technical and academic responsibilities across requirements analysis, database design, SQL implementation, testing, dashboard validation, documentation and presentation.
+
+### Student 1: Yunusa Bah — Project Initiator and Database Development
+
+Yunusa Bah proposed the CampusFix concept and helped define its objectives, scope and requirements. He contributed to project planning, requirements analysis, ERD and relational schema design, normalization, MySQL table creation, keys, constraints and triggers. He also developed and tested sample data, CRUD operations and SQL queries, and contributed to indexing, transaction demonstrations, integrity testing, dashboard validation, documentation and presentation preparation.
+
+### Student 2: [Insert Student Name and ID] — Database Design and Implementation
+
+The second team member participated in requirements analysis, definition of system workflows, ERD review, normalization and relational database design. The member contributed to implementing tables, relationships, constraints and triggers; developing and testing SQL operations, joins, aggregates and subqueries; validating sample data, CRUD operations and transactions; and validating dashboard summaries. The member also contributed to report preparation, documentation and presentation.
+
+### Shared Responsibilities
+
+Both students jointly reviewed the database design, validated all nine interconnected tables, tested constraints and business rules, checked query results, identified and corrected errors, prepared project documentation and explained the system during the presentation. The second student's name and ID must be completed, and the contribution description should be adjusted if any listed activity does not accurately reflect the work performed.
 
 ## 17. Challenges and Recommendations
 
