@@ -1,23 +1,36 @@
-# CampusFix Database Systems II — final submission
-## 1. Pull the final source
-In PowerShell, from the project folder:
+# CampusFix final submission checklist
+
+## Verified in the repository and local MySQL database
+
+- [x] Fetched `origin/main` and fast-forwarded from `2aef22d` to `ba08487`.
+- [x] Read-only role check: 10 students, 10 admins and 10 maintenance staff.
+- [x] Read-only assignment checks: zero invalid creators, zero invalid recipients and zero orphaned creator/recipient references.
+- [x] `Users.role` is `ENUM('student','admin','maintenance_staff')`.
+- [x] Both assignment validation triggers exist. They require an admin creator and maintenance staff recipient.
+- [x] Nine base tables are present. MySQL's `TABLE_ROWS` estimates show at least 10 rows in each; use `COUNT(*)` queries for exact counts if evidence is needed. There are 13 foreign-key constraints and 44 index entries in `information_schema.statistics` (includes one entry per indexed column).
+- [x] Rebuilt `database/campusfix_complete.sql` from the seven fresh-install/demo components. Migration 08 remains separate.
+- [x] Refreshed `dashboard/data/dashboard_data.json` through the read-only MySQL export script.
+- [x] Regenerated report HTML and PDF with `python documentation/build_report.py`.
+- [x] Current role terminology in schema and current editable ERDs matches the three-role model. Remaining `lecturer` references are confined to the legacy migration and README instructions explaining that migration.
+
+## Still required before calling the submission complete
+
+- [ ] Test complete SQL, COMMIT and ROLLBACK on a clearly named disposable database. No write demonstration was run against populated `campusfix_db`.
+- [ ] Export and visually inspect current ERD PNG and SVG from the editable draw.io source. Existing exports have not been verified as current in this pass.
+- [ ] Open dashboard at desktop and mobile widths, confirm charts/table render, and capture genuine refreshed screenshots. Existing screenshots were not replaced.
+- [ ] Capture genuine phpMyAdmin evidence for schema, records, queries, index plans and transaction demonstrations. Save under `screenshots/database` and `screenshots/queries`.
+- [ ] Visually inspect every page of the regenerated PDF, especially embedded ERD/dashboard images and page breaks.
+- [ ] Replace the teammate name/ID placeholder using confirmed information and confirm contribution statements with the team. No identity was invented.
+- [ ] Review the final diff and commit/push the verified result.
+
+## Safe verification commands
+
+From the repository root in PowerShell:
+
 ```powershell
 git pull --ff-only origin main
-git status --short --branch
+./dashboard/export_dashboard_data.ps1
+python documentation/build_report.py
 ```
-## 2. Verify the existing database
-The role migration has already been applied to the populated database. Do not rerun the migration, seed data or complete setup on it. In phpMyAdmin, select campusfix_db and run:
-```sql
-SELECT role, COUNT(*) AS user_count FROM Users GROUP BY role;
-SELECT a.assignment_id FROM Assignments a JOIN Users u ON u.user_id = a.assigned_by_user_id WHERE u.role <> 'admin';
-SELECT a.assignment_id FROM Assignments a JOIN Users u ON u.user_id = a.assigned_to_user_id WHERE u.role <> 'maintenance_staff';
-```
-Expected for the current sample: 10 students, 10 admins, 10 maintenance staff; both assignment checks return no rows. Capture actual results.
-## 3. Capture evidence
-Capture the table list, sample records, CRUD results, three JOINs, aggregates, ORDER BY/LIMIT, subquery, index/EXPLAIN and transaction COMMIT/ROLLBACK in phpMyAdmin. Follow the scripts' transaction and one-time execution instructions; do not rerun seed data on the live database. Save screenshots in screenshots/database and screenshots/queries.
-## 4. Check the ERD and dashboard
-Open erd/CampusFix ERD.drawio. Users has student, admin and maintenance_staff roles. Assignment creator is an admin; assignee is maintenance staff. Export the final diagram as PNG and SVG from draw.io, replacing the existing exports if needed. Refresh dashboard data using dashboard/export_dashboard_data.ps1 according to dashboard/README.md; check the dashboard against the database and capture screenshots.
-## 5. Finish the report
-Confirm both students' names, IDs and actual contributions in documentation/06_team_roles_contributions.md and the final report. Insert genuine screenshots, the updated ERD and dashboard evidence. Rebuild the report using the report source and documentation/build_report.py or print the updated HTML to PDF; inspect every page, including embedded images. Update the PDF in documentation before submission.
-## 6. Final review and submission
-Verify the complete SQL file and the modular scripts use the same roles. For a clean installation only, test the setup on a separate empty database; never overwrite the populated database. Submit the final PDF and database/campusfix_complete.sql on Google Classroom by 27 December 2026, 11:59 pm. Prepare to demonstrate the ERD, queries, indexing, transactions and dashboard. Commit and push verified final assets to main.
+
+Do not run `database/08_migrate_lecturer_to_admin.sql`, the seed script, the complete SQL file, or the indexing/transaction demonstrations against the populated database without first checking their effects. The setup and demonstrations include writes; use an isolated disposable database for them.

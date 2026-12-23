@@ -1,5 +1,5 @@
 {
-    "generatedAt":  "2026-12-16T18:03:43.0000000",
+    "generatedAt":  "2026-12-23T22:26:30.0000000",
     "source":  {
                    "database":  "campusfix_db",
                    "method":  "dashboard/export_dashboard_data.ps1 using the campusfix MySQL login path",
