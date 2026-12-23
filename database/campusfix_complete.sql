@@ -73,7 +73,7 @@ CREATE TABLE Users (
   last_name VARCHAR(50) NOT NULL,
   email VARCHAR(120) NOT NULL,
   phone VARCHAR(20) NULL,
-  role ENUM('student', 'lecturer', 'maintenance_staff') NOT NULL,
+  role ENUM('student', 'admin', 'maintenance_staff') NOT NULL,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT pk_users PRIMARY KEY (user_id),
@@ -255,9 +255,9 @@ BEGIN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'assigned_to_user_id must reference maintenance_staff';
   END IF;
-  IF v_assigner_role IS NULL OR v_assigner_role <> 'lecturer' THEN
+  IF v_assigner_role IS NULL OR v_assigner_role <> 'admin' THEN
     SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'assigned_by_user_id must reference lecturer';
+      SET MESSAGE_TEXT = 'assigned_by_user_id must reference admin';
   END IF;
 END$$
 
@@ -277,9 +277,9 @@ BEGIN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'assigned_to_user_id must reference maintenance_staff';
   END IF;
-  IF v_assigner_role IS NULL OR v_assigner_role <> 'lecturer' THEN
+  IF v_assigner_role IS NULL OR v_assigner_role <> 'admin' THEN
     SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'assigned_by_user_id must reference lecturer';
+      SET MESSAGE_TEXT = 'assigned_by_user_id must reference admin';
   END IF;
 END$$
 
@@ -293,7 +293,7 @@ BEGIN
       SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Cannot change role: user has assignment history as assignee';
     END IF;
-    IF NEW.role <> 'lecturer'
+    IF NEW.role <> 'admin'
        AND EXISTS (SELECT 1 FROM Assignments WHERE assigned_by_user_id = OLD.user_id) THEN
       SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Cannot change role: user has assignment history as assigner';
@@ -449,7 +449,7 @@ VALUES
   (9, 'Library Equipment', 'LIBRARY', 'Library printers and other shared equipment.', TRUE, '2026-08-22 09:40:00'),
   (10, 'Building Infrastructure', 'INFRA', 'Ceilings, doors and other building fabric.', TRUE, '2026-08-22 09:45:00');
 
--- 4. Users follow Departments. IDs 1-10 are students, 11-20 are lecturers,
+-- 4. Users follow Departments. IDs 1-10 are students, 11-20 are admins,
 -- and 21-30 are maintenance staff. The reserved .example email domain keeps
 -- these synthetic contacts from representing real accounts.
 INSERT INTO users
@@ -465,16 +465,16 @@ VALUES
   (8, 8, 'Omar', 'Jobe', 'student08@campusfix.example', NULL, 'student', TRUE, '2026-09-01 08:35:00'),
   (9, 9, 'Haddy', 'Bojang', 'student09@campusfix.example', NULL, 'student', TRUE, '2026-09-01 08:40:00'),
   (10, 10, 'Alieu', 'Darboe', 'student10@campusfix.example', NULL, 'student', TRUE, '2026-09-01 08:45:00'),
-  (11, 1, 'Lamin', 'Jarju', 'lecturer01@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:00:00'),
-  (12, 2, 'Mariama', 'Fofana', 'lecturer02@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:05:00'),
-  (13, 3, 'Kebba', 'Sanyang', 'lecturer03@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:10:00'),
-  (14, 4, 'Aji', 'Gaye', 'lecturer04@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:15:00'),
-  (15, 5, 'Modou', 'Drammeh', 'lecturer05@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:20:00'),
-  (16, 6, 'Fatou', 'Camara', 'lecturer06@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:25:00'),
-  (17, 7, 'Omar', 'Ceesay', 'lecturer07@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:30:00'),
-  (18, 8, 'Ebrima', 'Jawara', 'lecturer08@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:35:00'),
-  (19, 9, 'Binta', 'Tamba', 'lecturer09@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:40:00'),
-  (20, 10, 'Isatou', 'Jatta', 'lecturer10@campusfix.example', NULL, 'lecturer', TRUE, '2026-08-25 08:45:00'),
+  (11, 1, 'Lamin', 'Jarju', 'admin01@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:00:00'),
+  (12, 2, 'Mariama', 'Fofana', 'admin02@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:05:00'),
+  (13, 3, 'Kebba', 'Sanyang', 'admin03@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:10:00'),
+  (14, 4, 'Aji', 'Gaye', 'admin04@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:15:00'),
+  (15, 5, 'Modou', 'Drammeh', 'admin05@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:20:00'),
+  (16, 6, 'Fatou', 'Camara', 'admin06@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:25:00'),
+  (17, 7, 'Omar', 'Ceesay', 'admin07@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:30:00'),
+  (18, 8, 'Ebrima', 'Jawara', 'admin08@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:35:00'),
+  (19, 9, 'Binta', 'Tamba', 'admin09@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:40:00'),
+  (20, 10, 'Isatou', 'Jatta', 'admin10@campusfix.example', NULL, 'admin', TRUE, '2026-08-25 08:45:00'),
   (21, 1, 'Sainey', 'Manneh', 'maintenance01@campusfix.example', NULL, 'maintenance_staff', TRUE, '2026-08-28 08:00:00'),
   (22, 2, 'Buba', 'Jobe', 'maintenance02@campusfix.example', NULL, 'maintenance_staff', TRUE, '2026-08-28 08:05:00'),
   (23, 3, 'Yusupha', 'Lowe', 'maintenance03@campusfix.example', NULL, 'maintenance_staff', TRUE, '2026-08-28 08:10:00'),
@@ -493,7 +493,7 @@ INSERT INTO issues
   (issue_id, reporter_user_id, location_id, category_id, title, description,
    priority, status, reported_at)
 VALUES
-  (1, 1, 1, 1, 'Projector has no picture in Lecture Hall 1', 'The projector powers on but does not display the lecturer laptop image. The room is scheduled for several classes this week.', 'high', 'submitted', '2026-12-01 08:15:00'),
+  (1, 1, 1, 1, 'Projector has no picture in Lecture Hall 1', 'The projector powers on but does not display the admin laptop image. The room is scheduled for several classes this week.', 'high', 'submitted', '2026-12-01 08:15:00'),
   (2, 2, 4, 2, 'Computer stations restart during lab sessions', 'Three student computers in Computer Laboratory 1 restart without warning when programming software is opened.', 'high', 'submitted', '2026-12-02 09:20:00'),
   (3, 3, 2, 3, 'Exposed electrical wire beside classroom socket', 'A damaged cable cover has left wiring visible near the front wall socket in Classroom 204.', 'urgent', 'submitted', '2026-12-03 10:05:00'),
   (4, 4, 9, 4, 'Unstable network connection in Network Laboratory', 'The wired connection drops repeatedly during practical sessions and prevents students from reaching course resources.', 'high', 'submitted', '2026-12-04 11:10:00'),
@@ -706,7 +706,7 @@ VALUES
 SET @crud_issue_id = LAST_INSERT_ID();
 
 -- Give the temporary issue an assignment so the READ example includes the
--- maintenance recipient and lecturer creator as well as its lookup records.
+-- maintenance recipient and admin creator as well as its lookup records.
 INSERT INTO assignments
   (issue_id, assigned_to_user_id, assigned_by_user_id,
    assignment_status, notes)
