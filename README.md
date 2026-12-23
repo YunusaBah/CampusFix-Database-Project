@@ -26,7 +26,17 @@ The database is `campusfix_db` on MySQL 9.6.0. Connect using the local MySQL log
 
 ### Existing database
 
-If your local database was created before the role correction, back it up first and run the migration exactly once:
+The legacy migration is only for a database created from the pre-admin schema. It converts lecturer accounts to admin in place. Historical `lecturer` strings remain in this migration so it can identify the old enum value, and in this section of the README to explain its purpose. The current role model is only `student`, `admin`, and `maintenance_staff`. Do not run this migration against the already migrated database.
+
+For the populated, already migrated database, run only the read-only audit:
+
+```powershell
+Get-Content -Raw documentation/database_verification.sql | & "C:\Program Files\MySQL\MySQL Server 9.6\bin\mysql.exe" --login-path=campusfix
+```
+
+Exact results from the audit are recorded in `documentation/DATABASE_VERIFICATION_RESULTS.md`.
+
+For an older, not-yet-migrated database only, back it up first and run the migration exactly once:
 
 ```powershell
 Get-Content -Raw database/08_migrate_lecturer_to_admin.sql | & "C:\Program Files\MySQL\MySQL Server 9.6\bin\mysql.exe" --login-path=campusfix
@@ -40,14 +50,15 @@ For a new, empty MySQL server only, use `01_create_database.sql`, `02_create_tab
 
 ### Demonstrations
 
-Run demonstrations individually from the project root:
+Do not run demonstrations against the populated shared database; CRUD and transaction scripts make changes. They were run against the isolated disposable schema `campusfix_transaction_test_codex` during verification. For a new installation, run the complete file only against a clean disposable database first. To verify an existing database, use the read-only audit above.
+
+The SELECT-only query collection can be run against the current database from the project root:
 
 ```powershell
-Get-Content -Raw database/04_crud_operations.sql | & "C:\Program Files\MySQL\MySQL Server 9.6\bin\mysql.exe" --login-path=campusfix --database=campusfix_db
 Get-Content -Raw database/05_sql_queries.sql | & "C:\Program Files\MySQL\MySQL Server 9.6\bin\mysql.exe" --login-path=campusfix --database=campusfix_db
 ```
 
-The indexing script adds `idx_issues_reported_at` once. The transaction script demonstrates the documented COMMIT and ROLLBACK. Regenerate the consolidated fresh-install file with `./database/build_complete_sql.ps1`.
+The indexing script adds `idx_issues_reported_at` and should be run once per database. The transaction script demonstrates COMMIT and ROLLBACK using seeded IDs and should only be run in a disposable test database. Regenerate the consolidated fresh-install file with `./database/build_complete_sql.ps1`.
 
 ## Static dashboard
 

@@ -109,7 +109,7 @@ The one-time sample script contains realistic synthetic scenarios on Faraba and 
 | feedback | 10 |
 | **Total** | **193** |
 
-The subsequent COMMIT demonstration resolved issue 11 and generated one additional history event. Current status-history count is therefore 41; no sample rows were deleted.
+The separately audited populated database currently has 41 status-history rows (one more than the fresh sample). The read-only audit did not change or attribute that existing row. Exact live counts are recorded in `documentation/DATABASE_VERIFICATION_RESULTS.md`.
 
 ## 10. CRUD Operations
 
@@ -117,17 +117,17 @@ The subsequent COMMIT demonstration resolved issue 11 and generated one addition
 
 ## 11. SQL Query Collection
 
-`database/05_sql_queries.sql` contains 18 read-only queries, exceeding the minimum requirement. They include five-table issue/assignment joins, active maintenance workload, status/category/location aggregates, average feedback, resolution durations, newest reports with `ORDER BY/LIMIT`, urgent open issues, two average-based subqueries, comments and history timelines, assignment outcomes and issues without active assignments. The full query script ran against the live database with exit code 0.
+`database/05_sql_queries.sql` contains 18 read-only queries, exceeding the minimum requirement. They include five-table issue/assignment joins, active maintenance workload, status/category/location aggregates, average feedback, resolution durations, newest reports with `ORDER BY/LIMIT`, urgent open issues, two average-based subqueries, comments and history timelines, assignment outcomes and issues without active assignments. The full query script ran with exit code 0 in the isolated disposable database.
 
 ## 12. Indexing and Query Plans
 
 Existing indexes cover reporter/date, status/date, location, category, assignment issue history and recipient/status, comment issue/time, and status-history issue/time patterns. Inspection showed no index begins with `issues.reported_at`, which the global recent-issues feed orders by. `database/06_indexing.sql` added the nonredundant `idx_issues_reported_at` index.
 
-The observed baseline `EXPLAIN` used a table scan and sort (estimated 21 rows, cost 2.35). After index creation the optimizer retained the same plan and estimated cost because only 20 issues exist. A forced plan demonstrated a reverse scan on `idx_issues_reported_at` (estimated 10 rows, cost 3.1). The result establishes index usability, not measured latency improvement. The index adds storage and write-maintenance cost; larger production-sized data should be benchmarked before adding further indexes.
+In the disposable test database, the baseline `EXPLAIN` used a table scan and sort (estimated 21 rows, cost 2.35). After index creation the optimizer retained the same plan and estimated cost because only 20 issues exist. A forced plan demonstrated a reverse scan on `idx_issues_reported_at` (estimated 10 rows, cost 3.1). The result establishes index usability, not measured latency improvement. The index adds storage and write-maintenance cost; larger production-sized data should be benchmarked before adding further indexes.
 
 ## 13. Transactions and ACID
 
-`database/07_transactions.sql` demonstrates an actual COMMIT and ROLLBACK. The committed transaction moved issue 11 from `in_progress` to `resolved`, the trigger populated `resolved_at` and inserted a status-history event, and assignment 14 changed from `assigned` to `completed`. Both related changes persisted.
+`database/07_transactions.sql` was run in disposable schema `campusfix_transaction_test_codex`. The committed transaction moved issue 11 from `in_progress` to `resolved`, the trigger populated `resolved_at` and inserted a status-history event, and assignment 14 changed from `assigned` to `completed`. Both related changes persisted.
 
 The rollback transaction attempted to change issue 12 to `acknowledged`, raise its priority, and move assignment 15 to `accepted`. After rollback, issue 12 remained `in_progress` with `high` priority, assignment 15 remained `assigned`, and its history count remained two. The trigger-created status event was rolled back with the issue update.
 
@@ -156,7 +156,9 @@ The verified snapshot reports 20 total issues, 11 resolved, 0 pending, 9 in prog
 | Foreign-key/business-rule audit | Zero orphan or rule violations in the checks run |
 | Dashboard export | JSON generated from live MySQL data; metrics/status/category totals reconcile |
 | Dashboard JavaScript | `node --check` passed |
-| Consolidated setup file | Generated from the seven canonical components; static review only, not executed against the populated database because setup and sample-data sections are one-time operations |
+| Consolidated setup and demonstrations | Executed successfully in the isolated `campusfix_transaction_test_codex` schema; not executed against the populated database |
+| Exact live table counts | Read-only `COUNT(*)` results for every table are recorded in `documentation/DATABASE_VERIFICATION_RESULTS.md` |
+| Disposable transactions | COMMIT persisted issue 11/assignment 14 changes; ROLLBACK preserved issue 12/assignment 15 and history. Results: `documentation/DISPOSABLE_TRANSACTION_TEST_RESULTS.md` |
 
 Current live counts after all demonstrations:
 
@@ -211,4 +213,4 @@ CampusFix demonstrates a normalized relational design with nine interconnected I
 
 ## 20. Evidence Still to Capture
 
-The environment contains a genuine dashboard screenshot and an ERD export. It did not provide a phpMyAdmin session or GUI capture of the terminal/SQL client, so do not present fabricated screenshots for those items. Before submission, capture genuine images of the database/table list and records, CRUD/query output, index/EXPLAIN and COMMIT/ROLLBACK in the actual tool used by the team. Store them in `screenshots/database/` and `screenshots/queries/`.
+The environment contains genuine desktop/mobile dashboard screenshots and current PNG/SVG ERD exports. It did not provide a phpMyAdmin session, so no phpMyAdmin evidence is claimed. Before submission, capture genuine images of the database/table list and records, CRUD/query output, index/EXPLAIN and disposable COMMIT/ROLLBACK in phpMyAdmin. Store them in `screenshots/database/` and `screenshots/queries/`.

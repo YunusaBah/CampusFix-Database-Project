@@ -52,6 +52,18 @@ $statusRows = foreach ($line in (Invoke-CampusFixQuery $statusQuery)) {
   [ordered]@{ status = [string]$pair[0]; count = [int]$pair[1] }
 }
 
+$roleQuery = @'
+SELECT JSON_ARRAY(role, COUNT(*))
+FROM users
+GROUP BY role
+ORDER BY FIELD(role, 'student', 'admin', 'maintenance_staff');
+'@
+$roleCounts = [ordered]@{ student = 0; admin = 0; maintenance_staff = 0 }
+foreach ($line in (Invoke-CampusFixQuery $roleQuery)) {
+  $pair = ConvertFrom-Json -InputObject $line
+  $roleCounts[[string]$pair[0]] = [int]$pair[1]
+}
+
 $categoryQuery = @'
 SELECT JSON_ARRAY(c.category_name, COUNT(i.issue_id))
 FROM categories AS c
@@ -107,6 +119,7 @@ $payload = [ordered]@{
     totalAssignments = [int]$metricsParts[5]
     averageFeedbackRating = if ($metricsParts[6] -eq 'NULL') { $null } else { [decimal]$metricsParts[6] }
   }
+  usersByRole = $roleCounts
   issuesByStatus = @($statusRows)
   issuesByCategory = @($categoryRows)
   recentIssues = @($recentRows)

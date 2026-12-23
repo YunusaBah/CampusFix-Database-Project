@@ -2,16 +2,12 @@
 
 ## Captured
 
-- `dashboard/campusfix_dashboard.png` — genuine desktop screenshot from Microsoft Edge headless rendering of the static dashboard served from the project files. It shows the JSON snapshot exported from the live database.
-- `dashboard/campusfix_dashboard_mobile.png` — genuine narrow viewport screenshot of the same dashboard.
-- `../erd/campusfix_erd.png` — existing ERD export from the editable Draw.io source.
+- `dashboard/campusfix_dashboard.png` is a genuine 1440px desktop viewport capture from Microsoft Edge of the locally served dashboard with refreshed MySQL snapshot data. It shows two charts and the recent-issues summary table.
+- `dashboard/campusfix_dashboard_roles.png` is a second current desktop capture showing the role counts in the registered-users summary.
+- `dashboard/campusfix_dashboard_mobile.png` is a genuine 390px narrow viewport capture of the same page, showing the responsive header and metric cards.
+- `dashboard/campusfix_dashboard_mobile_final.png` is an additional genuine narrow viewport capture. It predates the final mobile copy adjustment and is not used by the report.
+- `../erd/campusfix_erd.png` and `../erd/campusfix_erd.svg` were regenerated from the current editable draw.io source.
 
 ## Manual captures still required
 
-This environment did not include an active phpMyAdmin session or a GUI session for MySQL Workbench. Capture the following from the database client the team actually uses; do not make mockups:
-
-- `database/` — database/table list, table structure and representative records.
-- `queries/` — successful JOIN, aggregate, subquery and CRUD output.
-- `queries/` — before/after `EXPLAIN`, plus COMMIT and ROLLBACK output.
-
-Save genuine images in the matching folders and update the final report if the evidence changes.
+There was no active phpMyAdmin session in this environment. Capture genuine phpMyAdmin evidence for the database/table list, representative records, query results, index/EXPLAIN, and disposable COMMIT/ROLLBACK demonstrations. Save images in `screenshots/database/` and `screenshots/queries/`. Do not present CLI or browser screenshots as phpMyAdmin evidence.

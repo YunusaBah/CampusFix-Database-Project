@@ -164,6 +164,8 @@ async function loadDashboard() {
     setMetric("metric-pending", data.metrics.pendingIssues);
     setMetric("metric-progress", data.metrics.inProgressIssues);
     setMetric("metric-users", data.metrics.registeredUsers);
+    const roleCounts = data.usersByRole || {};
+    document.getElementById("metric-users-foot").textContent = `${formatNumber.format(roleCounts.student || 0)} students · ${formatNumber.format(roleCounts.admin || 0)} admins · ${formatNumber.format(roleCounts.maintenance_staff || 0)} maintenance staff`;
     setMetric("metric-assignments", data.metrics.totalAssignments);
     document.getElementById("metric-rating").textContent = data.metrics.averageFeedbackRating == null
       ? "—" : Number(data.metrics.averageFeedbackRating).toFixed(2);

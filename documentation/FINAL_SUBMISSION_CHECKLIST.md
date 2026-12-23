@@ -2,12 +2,12 @@
 
 ## Verified in the repository and local MySQL database
 
-- [x] Fetched `origin/main` and fast-forwarded from `2aef22d` to `ba08487`.
+- [x] Fetched `origin/main`; working branch was synchronized with `origin/main` at `19d0793` before this audit.
 - [x] Read-only role check: 10 students, 10 admins and 10 maintenance staff.
 - [x] Read-only assignment checks: zero invalid creators, zero invalid recipients and zero orphaned creator/recipient references.
 - [x] `Users.role` is `ENUM('student','admin','maintenance_staff')`.
 - [x] Both assignment validation triggers exist. They require an admin creator and maintenance staff recipient.
-- [x] Nine base tables are present. MySQL's `TABLE_ROWS` estimates show at least 10 rows in each; use `COUNT(*)` queries for exact counts if evidence is needed. There are 13 foreign-key constraints and 44 index entries in `information_schema.statistics` (includes one entry per indexed column).
+- [x] Nine base tables are present. Exact per-table counts and the 13 foreign keys are recorded in `documentation/DATABASE_VERIFICATION_RESULTS.md`; there are 44 index-column entries in `information_schema.statistics`.
 - [x] Rebuilt `database/campusfix_complete.sql` from the seven fresh-install/demo components. Migration 08 remains separate.
 - [x] Refreshed `dashboard/data/dashboard_data.json` through the read-only MySQL export script.
 - [x] Regenerated report HTML and PDF with `python documentation/build_report.py`.
@@ -15,12 +15,13 @@
 
 ## Still required before calling the submission complete
 
-- [ ] Test complete SQL, COMMIT and ROLLBACK on a clearly named disposable database. No write demonstration was run against populated `campusfix_db`.
-- [ ] Export and visually inspect current ERD PNG and SVG from the editable draw.io source. Existing exports have not been verified as current in this pass.
-- [ ] Open dashboard at desktop and mobile widths, confirm charts/table render, and capture genuine refreshed screenshots. Existing screenshots were not replaced.
-- [ ] Capture genuine phpMyAdmin evidence for schema, records, queries, index plans and transaction demonstrations. Save under `screenshots/database` and `screenshots/queries`.
-- [ ] Visually inspect every page of the regenerated PDF, especially embedded ERD/dashboard images and page breaks.
-- [ ] Replace the teammate name/ID placeholder using confirmed information and confirm contribution statements with the team. No identity was invented.
+- [x] Exact `COUNT(*)` results saved in `documentation/DATABASE_VERIFICATION_RESULTS.md`; runnable read-only queries are in `documentation/database_verification.sql`.
+- [x] Tested consolidated setup, CRUD/query/index scripts and COMMIT/ROLLBACK on the new disposable schema `campusfix_transaction_test_codex`. The populated `campusfix_db` was not written.
+- [x] Exported current PNG and SVG from `erd/campusfix_erd.drawio` using installed draw.io. Both output files exist; PNG visually checked for all nine tables, role enum and relationship layout.
+- [x] Refreshed snapshot and captured genuine Edge desktop/mobile dashboard screenshots. Desktop view showed both charts and the recent issue summary table; the narrow mobile capture showed responsive metric cards.
+- [x] Rendered all 11 regenerated PDF pages to images and reviewed each page. The PDF opens and includes the ERD/dashboard, report sections and page numbering.
+- [ ] Capture genuine phpMyAdmin evidence for schema, records, queries, index plans and transaction demonstrations. phpMyAdmin was unavailable in this environment; do not substitute CLI/browser screenshots for phpMyAdmin evidence.
+- [ ] Replace teammate identity placeholder using confirmed information and confirm contribution statements with the team. No identity was invented.
 - [ ] Review the final diff and commit/push the verified result.
 
 ## Safe verification commands
