@@ -13,14 +13,14 @@
 
 ## 3. Scope and users
 
-- Students, admins and maintenance staff.
+- Students, administrators and maintenance staff.
 - Explain that this deliverable is a database and static dashboard, not a production authentication/API system.
 
 ## 4. ERD and relationships
 
 - Show `erd/campusfix_erd.png`.
 - Walk through the nine entities and 13 foreign keys.
-- Explain the different admin and maintenance roles on `assignments`.
+- Explain the different administrator and maintenance roles on `assignments`.
 - Explain feedback's composite foreign key to the issue reporter.
 
 ## 5. Schema, constraints and normalization
