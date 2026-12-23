@@ -10,7 +10,7 @@
 | Ten meaningful queries, three joins, two aggregates, ordering and subquery | 18-query `database/05_sql_queries.sql`, executed successfully in disposable database | PASS |
 | Meaningful index and explanation | `database/06_indexing.sql`; actual EXPLAIN comparison in report, with no unsupported speed claim | PASS |
 | COMMIT and ROLLBACK | Disposable multi-table transaction results in `DISPOSABLE_TRANSACTION_TEST_RESULTS.md` | PASS |
-| Database-backed dashboard with two charts and a summary table | Refreshed JSON from MySQL plus genuine desktop/mobile captures | PASS |
+| Database-backed dashboard with two charts and a summary table | Refreshed JSON from MySQL plus visually checked genuine desktop capture. Recapture/review mobile after final copy/layout edit | PARTIAL |
 | ERD source and PNG/SVG exports | Two matching current editable draw.io files and regenerated PNG/SVG; PNG visually inspected | PASS |
 | Final PDF generation and page inspection | Report rebuilt, opened with `pdfinfo`, all 11 pages rendered and visually reviewed | PASS |
 | phpMyAdmin evidence screenshots | No active phpMyAdmin session was available | INCOMPLETE |

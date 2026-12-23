@@ -18,7 +18,8 @@
 - [x] Exact `COUNT(*)` results saved in `documentation/DATABASE_VERIFICATION_RESULTS.md`; runnable read-only queries are in `documentation/database_verification.sql`.
 - [x] Tested consolidated setup, CRUD/query/index scripts and COMMIT/ROLLBACK on the new disposable schema `campusfix_transaction_test_codex`. The populated `campusfix_db` was not written.
 - [x] Exported current PNG and SVG from `erd/campusfix_erd.drawio` using installed draw.io. Both output files exist; PNG visually checked for all nine tables, role enum and relationship layout.
-- [x] Refreshed snapshot and captured genuine Edge desktop/mobile dashboard screenshots. Desktop view showed both charts and the recent issue summary table; the narrow mobile capture showed responsive metric cards.
+- [x] Refreshed snapshot and captured genuine Edge desktop/mobile dashboard screenshots. Desktop view showed both charts, role counts and the recent-issues table.
+- [ ] Recapture and inspect the mobile screenshot after the final copy/layout adjustment; the current mobile capture predates that adjustment and does not show the role summary.
 - [x] Rendered all 11 regenerated PDF pages to images and reviewed each page. The PDF opens and includes the ERD/dashboard, report sections and page numbering.
 - [ ] Capture genuine phpMyAdmin evidence for schema, records, queries, index plans and transaction demonstrations. phpMyAdmin was unavailable in this environment; do not substitute CLI/browser screenshots for phpMyAdmin evidence.
 - [ ] Replace teammate identity placeholder using confirmed information and confirm contribution statements with the team. No identity was invented.
