@@ -45,15 +45,15 @@ blockquote { margin:4mm 0; padding:3mm 5mm; border-left:3px solid #dba449; color
 <p>The project objectives are to design a normalized schema; preserve relationships and historical records; enforce assignment, status and feedback rules; demonstrate CRUD, reporting queries, indexes and transaction behavior; and present real database summaries through a static dashboard.</p>
 <p>The deliverable is a database coursework system with read-only static reporting. It does not implement production user authentication, a REST API, role-based application authorization, notification delivery, or a continuously connected web application.</p>
 <h2 id="4-requirements-and-features">4. Requirements and Features</h2>
-<p>Users are represented as students, lecturers and maintenance staff. Reports reference a reporter, campus location and category. Lecturers create assignments for maintenance staff. Comments and status changes retain authorship. Feedback is allowed only after resolution and belongs to the original reporter. The database contains 11 triggers that validate role/history rules, create status events, set resolution timestamps and guard user/feedback operations.</p>
+<p>Users are represented as students, admins and maintenance staff. Reports reference a reporter, campus location and category. Administrators create assignments for maintenance staff. Comments and status changes retain authorship. Feedback is allowed only after resolution and belongs to the original reporter. The database contains 11 triggers that validate role/history rules, create status events, set resolution timestamps and guard user/feedback operations.</p>
 <h2 id="5-erd-and-database-design">5. ERD and Database Design</h2>
 <p>The design has nine entities and 13 foreign-key relationships. The editable diagram is <code>erd/CampusFix ERD.drawio</code>.</p>
 <p><img src="../erd/campusfix_erd.png" alt="CampusFix entity relationship diagram"></p>
-<p>The two assignment relationships to <code>users</code> are role-specific: one identifies the maintenance recipient and one identifies the lecturer who created the assignment. The feedback relationship uses <code>(issue_id, user_id)</code> to reference <code>(issues.issue_id, issues.reporter_user_id)</code>.</p>
+<p>The two assignment relationships to <code>users</code> are role-specific: one identifies the maintenance recipient and one identifies the admin who created the assignment. The feedback relationship uses <code>(issue_id, user_id)</code> to reference <code>(issues.issue_id, issues.reporter_user_id)</code>.</p>
 <h2 id="6-tables-and-relationships">6. Tables and Relationships</h2>
 <div class="table-wrap"><table><thead><tr><th>Table</th><th>Role in the system</th></tr></thead><tbody>
 <tr><td><code>departments</code></td><td>Department lookup and user grouping</td></tr>
-<tr><td><code>users</code></td><td>Students, lecturers and maintenance personnel</td></tr>
+<tr><td><code>users</code></td><td>Students, admins and maintenance personnel</td></tr>
 <tr><td><code>locations</code></td><td>Campus/building/room descriptions</td></tr>
 <tr><td><code>categories</code></td><td>Classification of maintenance reports</td></tr>
 <tr><td><code>issues</code></td><td>Report content, priority, current status and timestamps</td></tr>
@@ -70,7 +70,7 @@ blockquote { margin:4mm 0; padding:3mm 5mm; border-left:3px solid #dba449; color
 <li>Controlled ENUM columns constrain user roles, issue priority/status, assignment state and location type.</li>
 <li>Unique constraints protect user email, department/category identifiers and location identity.</li>
 <li><code>active_issue_id</code> is generated for <code>assigned</code> or <code>accepted</code> assignments and uniquely indexed, allowing only one active assignment per issue while preserving completed/cancelled history.</li>
-<li>Assignment insert/update triggers require a maintenance worker as recipient and lecturer as creator.</li>
+<li>Assignment insert/update triggers require a maintenance worker as recipient and admin as creator.</li>
 <li>A trigger prevents changing completed/cancelled assignment status; a user-delete trigger requires deactivation instead of deletion.</li>
 <li>Feedback has a rating <code>CHECK</code> from 1 to 5, unique <code>issue_id</code>, a composite reporter foreign key and a resolved-status trigger.</li>
 <li>Issue status changes require <code>@campusfix_changed_by_user_id</code>; an AFTER trigger writes history within the same transaction. Issue inserts create an initial event attributed to the reporter.</li>
