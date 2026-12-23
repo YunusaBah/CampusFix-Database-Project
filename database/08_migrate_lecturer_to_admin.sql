@@ -10,9 +10,9 @@ DROP TRIGGER IF EXISTS trg_users_preserve_assignment_roles_bu;
 DROP TRIGGER IF EXISTS trg_assignments_validate_roles_bi;
 DROP TRIGGER IF EXISTS trg_assignments_validate_roles_bu;
 
--- Expand the role definition to the new three-role model.
+-- Temporarily allow both roles so existing lecturer values remain valid.
 ALTER TABLE Users
-  MODIFY COLUMN role ENUM('student', 'admin', 'maintenance_staff') NOT NULL;
+  MODIFY COLUMN role ENUM('student', 'lecturer', 'admin', 'maintenance_staff') NOT NULL;
 
 -- Convert the former lecturer accounts in place. IDs and all foreign-key
 -- relationships remain unchanged.
@@ -20,6 +20,10 @@ UPDATE Users
 SET role = 'admin',
     email = REPLACE(email, 'lecturer', 'admin')
 WHERE role = 'lecturer';
+
+-- Remove the legacy role only after all lecturer accounts are converted.
+ALTER TABLE Users
+  MODIFY COLUMN role ENUM('student', 'admin', 'maintenance_staff') NOT NULL;
 
 DELIMITER $$
 
