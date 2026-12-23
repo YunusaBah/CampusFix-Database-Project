@@ -20,7 +20,7 @@ VALUES
 SET @crud_issue_id = LAST_INSERT_ID();
 
 -- Give the temporary issue an assignment so the READ example includes the
--- maintenance recipient and lecturer creator as well as its lookup records.
+-- maintenance recipient and admin creator as well as its lookup records.
 INSERT INTO assignments
   (issue_id, assigned_to_user_id, assigned_by_user_id,
    assignment_status, notes)
