@@ -29,7 +29,7 @@ The schema stores user roles and names. Authentication, authorization APIs, pass
 
 - Maintain departments, users, locations and issue categories.
 - Create issues with a reporter, location, category, priority, status and timestamps.
-- Assign a maintenance worker through a admin and retain completed/cancelled assignments.
+- Assign a maintenance worker by an administrator and retain completed/cancelled assignments.
 - Record comments and status history.
 - Permit one feedback record per resolved issue, submitted by the original reporter, with a rating from 1 to 5.
 - Provide operational queries and summary metrics.
