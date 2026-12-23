@@ -13,14 +13,14 @@
 
 ## 3. Scope and users
 
-- Students, lecturers and maintenance staff.
+- Students, admins and maintenance staff.
 - Explain that this deliverable is a database and static dashboard, not a production authentication/API system.
 
 ## 4. ERD and relationships
 
 - Show `erd/campusfix_erd.png`.
 - Walk through the nine entities and 13 foreign keys.
-- Explain the different lecturer and maintenance roles on `assignments`.
+- Explain the different admin and maintenance roles on `assignments`.
 - Explain feedback's composite foreign key to the issue reporter.
 
 ## 5. Schema, constraints and normalization
@@ -63,7 +63,7 @@
 - Add only verified individual responsibilities.
 - Summarize what is implemented and list any manual evidence still outstanding.
 
-## Likely lecturer questions
+## Likely admin questions
 
 **Why separate `status_history` from `issues`?** The issue row stores the current state; `status_history` preserves each transition and its actor/time.
 
