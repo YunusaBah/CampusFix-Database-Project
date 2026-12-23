@@ -20,7 +20,7 @@ Facilities reports can be difficult to coordinate when their descriptions, locat
 ## User groups
 
 - Students can report issues and provide feedback on their own resolved issues.
-- Lecturers can create maintenance assignments and may report campus issues.
+- Administrators can create maintenance assignments and may report campus issues.
 - Maintenance staff receive assignments and contribute progress notes.
 
 The schema stores user roles and names. Authentication, authorization APIs, password handling, notification delivery and mobile clients are outside this coursework implementation.
@@ -29,7 +29,7 @@ The schema stores user roles and names. Authentication, authorization APIs, pass
 
 - Maintain departments, users, locations and issue categories.
 - Create issues with a reporter, location, category, priority, status and timestamps.
-- Assign a maintenance worker through a lecturer and retain completed/cancelled assignments.
+- Assign a maintenance worker through a admin and retain completed/cancelled assignments.
 - Record comments and status history.
 - Permit one feedback record per resolved issue, submitted by the original reporter, with a rating from 1 to 5.
 - Provide operational queries and summary metrics.
