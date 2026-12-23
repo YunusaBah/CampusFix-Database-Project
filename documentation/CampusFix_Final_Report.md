@@ -51,7 +51,7 @@ The deliverable is a database coursework system with read-only static reporting.
 
 ## 4. Requirements and Features
 
-Users are represented as students, lecturers and maintenance staff. Reports reference a reporter, campus location and category. Lecturers create assignments for maintenance staff. Comments and status changes retain authorship. Feedback is allowed only after resolution and belongs to the original reporter. The database contains 11 triggers that validate role/history rules, create status events, set resolution timestamps and guard user/feedback operations.
+Users are represented as students, admins and maintenance staff. Reports reference a reporter, campus location and category. Administrators create assignments for maintenance staff. Comments and status changes retain authorship. Feedback is allowed only after resolution and belongs to the original reporter. The database contains 11 triggers that validate role/history rules, create status events, set resolution timestamps and guard user/feedback operations.
 
 ## 5. ERD and Database Design
 
@@ -59,14 +59,14 @@ The design has nine entities and 13 foreign-key relationships. The editable diag
 
 ![CampusFix entity relationship diagram](../erd/campusfix_erd.png)
 
-The two assignment relationships to `users` are role-specific: one identifies the maintenance recipient and one identifies the lecturer who created the assignment. The feedback relationship uses `(issue_id, user_id)` to reference `(issues.issue_id, issues.reporter_user_id)`.
+The two assignment relationships to `users` are role-specific: one identifies the maintenance recipient and one identifies the admin who created the assignment. The feedback relationship uses `(issue_id, user_id)` to reference `(issues.issue_id, issues.reporter_user_id)`.
 
 ## 6. Tables and Relationships
 
 | Table | Role in the system |
 |---|---|
 | `departments` | Department lookup and user grouping |
-| `users` | Students, lecturers and maintenance personnel |
+| `users` | Students, admins and maintenance personnel |
 | `locations` | Campus/building/room descriptions |
 | `categories` | Classification of maintenance reports |
 | `issues` | Report content, priority, current status and timestamps |
@@ -86,7 +86,7 @@ The design separates repeating descriptive data into departments, users, locatio
 - Controlled ENUM columns constrain user roles, issue priority/status, assignment state and location type.
 - Unique constraints protect user email, department/category identifiers and location identity.
 - `active_issue_id` is generated for `assigned` or `accepted` assignments and uniquely indexed, allowing only one active assignment per issue while preserving completed/cancelled history.
-- Assignment insert/update triggers require a maintenance worker as recipient and lecturer as creator.
+- Assignment insert/update triggers require a maintenance worker as recipient and admin as creator.
 - A trigger prevents changing completed/cancelled assignment status; a user-delete trigger requires deactivation instead of deletion.
 - Feedback has a rating `CHECK` from 1 to 5, unique `issue_id`, a composite reporter foreign key and a resolved-status trigger.
 - Issue status changes require `@campusfix_changed_by_user_id`; an AFTER trigger writes history within the same transaction. Issue inserts create an initial event attributed to the reporter.
