@@ -24,7 +24,7 @@
 | Categories | Issues | One category to zero or many issues | Issue has one category |
 | Issues | Assignments | One issue to zero or many assignment history rows | Assignment belongs to one issue |
 | Users (assignee) | Assignments | One user to zero or many assignments | Recipient role must be maintenance_staff |
-| Users (assigner) | Assignments | One user to zero or many assignments | Creator role must be admin |
+| Users (admin/assigner) | Assignments | One user to zero or many assignments | Creator role must be admin |
 | Issues | Comments | One issue to zero or many comments | Comment belongs to one issue |
 | Users (author) | Comments | One user to zero or many comments | Comment has one author |
 | Issues | Status_History | One issue to one or many history rows | Trigger creates initial row and transition rows |
