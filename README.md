@@ -66,7 +66,7 @@ Refresh the database snapshot and view the dashboard using the instructions in `
 
 ## Documentation and submission notes
 
-Start with `documentation/CampusFix_Final_Report.md`, then review the presentation outline and supporting design, query, indexing, transaction, dashboard and team-contribution notes. The report PDF and ERD image exports must be regenerated after source changes when required. Add genuine phpMyAdmin screenshots and replace the teammate identity placeholder before final submission.
+The updated submission report is `documentation/CampusFix_Final_Project_Report.pdf`; its editable source is `documentation/CampusFix_Final_Project_Report.md`. Rebuild it with `python documentation/build_final_project_report.py`. The original 21-page draft PDF is preserved as `documentation/CampusFix_Final_Project_Report_Draft.pdf`. The previous report files remain separate. Insert genuine screenshots into the numbered placeholders in the new report before final submission.
 
 ## Team roles and contributions
 

@@ -15,15 +15,19 @@
 
 ## Still required before calling the submission complete
 
+- [x] Updated `CampusFix_Final_Project_Report.md` and generated `CampusFix_Final_Project_Report.pdf` while preserving the supplied draft's 27-section academic structure and navy/blue table styling. The source draft PDF is retained separately.
+- [x] Added both supplied student names and IDs, a proposed contributions section requiring team confirmation, and 20 numbered screenshot placeholders.
+- [x] Opened the PDF, rendered and reviewed all 17 pages. It intentionally retains screenshot placeholders for genuine evidence insertion.
+
 - [x] Exact `COUNT(*)` results saved in `documentation/DATABASE_VERIFICATION_RESULTS.md`; runnable read-only queries are in `documentation/database_verification.sql`.
 - [x] Tested consolidated setup, CRUD/query/index scripts and COMMIT/ROLLBACK on the new disposable schema `campusfix_transaction_test_codex`. The populated `campusfix_db` was not written.
 - [x] Exported current PNG and SVG from `erd/campusfix_erd.drawio` using installed draw.io. Both output files exist; PNG visually checked for all nine tables, role enum and relationship layout.
 - [x] Refreshed snapshot and captured genuine Edge desktop/mobile dashboard screenshots. Desktop view showed both charts, role counts and the recent-issues table.
 - [ ] Recapture and inspect the mobile screenshot after the final copy/layout adjustment; the current mobile capture predates that adjustment and does not show the role summary.
-- [x] Rendered all 11 regenerated PDF pages to images and reviewed each page. The PDF opens and includes the ERD/dashboard, report sections and page numbering.
+- [x] The earlier `CampusFix_Final_Report.pdf` was rendered and reviewed in the previous audit. The new 17-page `CampusFix_Final_Project_Report.pdf` was also opened, rendered and reviewed page by page.
 - [ ] Capture genuine phpMyAdmin evidence for schema, records, queries, index plans and transaction demonstrations. phpMyAdmin was unavailable in this environment; do not substitute CLI/browser screenshots for phpMyAdmin evidence.
-- [ ] Replace teammate identity placeholder using confirmed information and confirm contribution statements with the team. No identity was invented.
-- [ ] Review the final diff and commit/push the verified result.
+- [ ] Both students should confirm the proposed contribution statements. Course code and lecturer name remain placeholders only if required and verified.
+- [x] Review the report diff, preserve local unrelated PDF/JSON changes, and commit/push the report deliverables.
 
 ## Safe verification commands
 

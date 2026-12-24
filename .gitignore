@@ -11,6 +11,8 @@
 # Temporary files
 *.tmp
 *.log
+__pycache__/
+*.py[cod]
 
 # Operating system
 .DS_Store
