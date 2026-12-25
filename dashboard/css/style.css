@@ -2,7 +2,7 @@
 :root {
   color-scheme: light;
   --forest: #123d32;
-  --forest-soft: #1c5848;
+  --forest-soft: hwb(164 11% 65%);
   --fern: #dcece4;
   --leaf: #2e765d;
   --amber: #e8a847;
