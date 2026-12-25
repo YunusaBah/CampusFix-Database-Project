@@ -1,30 +1,24 @@
 -- GENERATED FILE: rebuild with database/build_complete_sql.ps1.
 -- ONE-TIME INITIALIZATION ONLY. Requires campusfix_db not to exist.
 -- Contains the sample INSERTs and CREATE INDEX; never replay on a populated database.
--- Component sources are concatenated once each, in dependency order.
 
 -- =====================================================================
 -- BEGIN DATABASE CREATION: 01_create_database.sql
 -- =====================================================================
--- CampusFix database initialization.
 -- This script intentionally does not use IF NOT EXISTS: inspect campusfix_db
--- before running it so an existing database is never silently reused.
 CREATE DATABASE campusfix_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_0900_ai_ci;
 
 USE campusfix_db;
 
-
 -- =====================================================================
 -- BEGIN TABLES, CONSTRAINTS, INDEXES AND TRIGGERS: 02_create_tables.sql
 -- =====================================================================
--- CampusFix schema for MySQL 9.6.
 -- Run only after confirming campusfix_db is absent or explicitly approved empty.
 -- Foreign keys use RESTRICT to preserve referenced records and audit history.
 USE campusfix_db;
 
--- Independent parent tables.
 CREATE TABLE Departments (
   department_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   department_name VARCHAR(100) NOT NULL,
@@ -65,7 +59,6 @@ CREATE TABLE Categories (
   CONSTRAINT uq_categories_code UNIQUE (category_code)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Users depends on Departments.
 CREATE TABLE Users (
   user_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   department_id INT UNSIGNED NOT NULL,
@@ -85,7 +78,6 @@ CREATE TABLE Users (
     ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Issues depends on Users, Locations, and Categories.
 CREATE TABLE Issues (
   issue_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   reporter_user_id INT UNSIGNED NOT NULL,
@@ -102,7 +94,6 @@ CREATE TABLE Issues (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   resolved_at DATETIME NULL,
   CONSTRAINT pk_issues PRIMARY KEY (issue_id),
-  -- Required as the referenced key for Feedback's reporter-matching FK.
   CONSTRAINT uq_issues_id_reporter UNIQUE (issue_id, reporter_user_id),
   KEY idx_issues_reporter_reported (reporter_user_id, reported_at),
   KEY idx_issues_location_id (location_id),
@@ -119,9 +110,6 @@ CREATE TABLE Issues (
     ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Assignments preserves history. The generated nullable key is populated only
--- for active statuses; UNIQUE therefore allows many historical rows but only
--- one assigned/accepted row per issue.
 CREATE TABLE Assignments (
   assignment_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   issue_id INT UNSIGNED NOT NULL,
@@ -206,19 +194,14 @@ CREATE TABLE Feedback (
   CONSTRAINT chk_feedback_rating CHECK (rating BETWEEN 1 AND 5),
   KEY idx_feedback_issue_reporter (issue_id, user_id),
   KEY idx_feedback_user_id (user_id),
-  -- This composite FK makes feedback.user_id equal the issue's reporter.
   CONSTRAINT fk_feedback_issue_reporter
     FOREIGN KEY (issue_id, user_id) REFERENCES Issues (issue_id, reporter_user_id)
     ON UPDATE RESTRICT ON DELETE RESTRICT,
-  -- Keep the documented direct Users-to-Feedback relationship explicit too.
   CONSTRAINT fk_feedback_user
     FOREIGN KEY (user_id) REFERENCES Users (user_id)
     ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Database-level role rules. Existing assignment history keeps its original
--- role semantics, so a user referenced as an assignee/assigner cannot later be
--- changed to an incompatible role.
 DELIMITER $$
 
 CREATE TRIGGER trg_issues_resolved_at_bi
@@ -320,8 +303,6 @@ BEGIN
   END IF;
 END$$
 
--- The composite FK enforces reporter identity. These triggers enforce the
--- resolved-status eligibility rule on submission and when feedback is moved.
 CREATE TRIGGER trg_feedback_requires_resolved_issue_bi
 BEFORE INSERT ON Feedback
 FOR EACH ROW
@@ -350,11 +331,7 @@ BEGIN
   END IF;
 END$$
 
--- Initial status history is attributed to the reporter. For later status
--- changes, set @campusfix_changed_by_user_id to a valid Users.user_id in the
--- same connection before updating Issues.status. The AFTER trigger records the
 -- change in the same InnoDB statement/transaction; failure rolls back the
--- status update too. Update one issue status per statement/actor context.
 CREATE TRIGGER trg_issues_initial_status_history_ai
 AFTER INSERT ON Issues
 FOR EACH ROW
@@ -384,26 +361,18 @@ END$$
 
 DELIMITER ;
 
-
 -- =====================================================================
 -- BEGIN ONE-TIME SAMPLE DATA: 03_insert_sample_data.sql
 -- =====================================================================
--- CampusFix Phase 5: synthetic sample data for MySQL 9.6.
 -- Execute once against the verified, empty campusfix_db database.
--- This file contains DML only. It does not alter the schema or disable FKs.
--- Explicit IDs are safe for the confirmed empty database and make this dataset
 -- reproducible. Do not rerun after it has committed.
 
 USE campusfix_db;
 
 START TRANSACTION;
 
--- Clear the status-change actor context before use. Each status update below
--- sets it immediately before exactly one Issues row update; the AFTER UPDATE
--- trigger consumes and clears it.
 SET @campusfix_changed_by_user_id = NULL;
 
--- 1. Departments are the parent records for Users.
 INSERT INTO departments
   (department_id, department_name, department_code, description, created_at)
 VALUES
@@ -418,8 +387,6 @@ VALUES
   (9, 'Economics', 'ECON', 'Economics and policy studies.', '2026-08-20 09:40:00'),
   (10, 'Development Studies', 'DEV', 'Development and community studies.', '2026-08-20 09:45:00');
 
--- 2. Locations and 3. Categories are independent parents for Issues.
--- The campus/building/location tuple is unique for each location.
 INSERT INTO locations
   (location_id, location_name, campus_name, building_name, room_number,
    location_type, description, created_at)
@@ -449,9 +416,6 @@ VALUES
   (9, 'Library Equipment', 'LIBRARY', 'Library printers and other shared equipment.', TRUE, '2026-08-22 09:40:00'),
   (10, 'Building Infrastructure', 'INFRA', 'Ceilings, doors and other building fabric.', TRUE, '2026-08-22 09:45:00');
 
--- 4. Users follow Departments. IDs 1-10 are students, 11-20 are admins,
--- and 21-30 are maintenance staff. The reserved .example email domain keeps
--- these synthetic contacts from representing real accounts.
 INSERT INTO users
   (user_id, department_id, first_name, last_name, email, phone, role, is_active, created_at)
 VALUES
@@ -486,9 +450,6 @@ VALUES
   (29, 9, 'Fatou', 'Manneh', 'maintenance09@campusfix.example', NULL, 'maintenance_staff', TRUE, '2026-08-28 08:40:00'),
   (30, 10, 'Ebrima', 'Sanyang', 'maintenance10@campusfix.example', NULL, 'maintenance_staff', TRUE, '2026-08-28 08:45:00');
 
--- 5. Insert 20 issues in their initial submitted state. The AFTER INSERT
--- trigger creates one initial Status_History row for every issue. No direct
--- Status_History insert is made by this script.
 INSERT INTO issues
   (issue_id, reporter_user_id, location_id, category_id, title, description,
    priority, status, reported_at)
@@ -514,12 +475,6 @@ VALUES
   (19, 9, 5, 9, 'Library printer tray does not feed paper', 'The main reading hall printer fails to feed paper from the lower tray during busy study periods.', 'normal', 'submitted', '2026-12-15 11:30:00'),
   (20, 10, 8, 10, 'Water staining around Lecture Hall A ceiling', 'A new water stain is visible beside the ceiling panel and requires inspection for a roof or pipe leak.', 'high', 'submitted', '2026-12-16 08:10:00');
 
--- 6. Assignments follow Issues and Users. The first ten are completed work on
--- issues that will be resolved below. Three cancelled assignments remain as
--- history for issues 11-13; each has a different, current active assignment.
--- The ten active_issue_id values are all distinct, satisfying the generated
--- unique key that prevents multiple active assignments for one issue.
--- Assignment INSERT triggers validate each recipient and creator role.
 INSERT INTO assignments
   (assignment_id, issue_id, assigned_to_user_id, assigned_by_user_id,
    assigned_at, due_date, assignment_status, notes)
@@ -548,10 +503,6 @@ VALUES
   (22, 19, 22, 19, '2026-12-15 10:00:00', '2026-12-22 17:00:00', 'assigned', 'Inspect the printer paper tray and test the feed mechanism.'),
   (23, 20, 23, 20, '2026-12-16 08:30:00', '2026-12-23 17:00:00', 'assigned', 'Trace the water staining and inspect the ceiling space for a leak.');
 
--- Move each issue from its initial submitted status to its sample final status.
--- These are intentionally single-row UPDATE statements: the status-history
--- trigger consumes one actor ID and clears it after each changed row. The
--- resolved-at trigger fills resolved_at for the first ten issues.
 SET @campusfix_changed_by_user_id = 11;
 UPDATE issues SET status = 'resolved' WHERE issue_id = 1 AND status = 'submitted';
 SET @campusfix_changed_by_user_id = 12;
@@ -594,9 +545,6 @@ SET @campusfix_changed_by_user_id = 20;
 UPDATE issues SET status = 'in_progress' WHERE issue_id = 20 AND status = 'submitted';
 SET @campusfix_changed_by_user_id = NULL;
 
--- 7. Comments follow Issues and Users. Each issue gets a reporter comment and
--- a second relevant update, for 40 comments total. Internal completion notes
--- are authored by maintenance staff; progress notes use current assignees.
 INSERT INTO comments
   (comment_id, issue_id, user_id, comment_text, is_internal, created_at)
 VALUES
@@ -641,13 +589,8 @@ VALUES
   (39, 19, 22, 'Progress note: checking the lower tray feed mechanism.', FALSE, CURRENT_TIMESTAMP),
   (40, 20, 23, 'Progress note: inspecting the ceiling space for a water leak.', FALSE, CURRENT_TIMESTAMP);
 
--- 8. Status_History is populated by trg_issues_initial_status_history_ai
--- (20 initial events) and trg_issues_status_history_au (20 transitions above).
 -- Do not INSERT into status_history here; doing so would duplicate trigger rows.
 
--- 9. Feedback follows the resolved issues. issue_id and user_id match each
--- issue's original reporter; uq_feedback_issue, the composite FK, the direct
--- user FK, and chk_feedback_rating enforce the remaining feedback rules.
 INSERT INTO feedback
   (feedback_id, issue_id, user_id, rating, feedback_comment, submitted_at)
 VALUES
@@ -664,9 +607,6 @@ VALUES
 
 COMMIT;
 
--- Verification: expected counts are Departments 10, Users 30, Locations 10,
--- Categories 10, Issues 20, Assignments 23, Comments 40, Status_History 40,
--- and Feedback 10. Status_History rows are trigger-generated.
 SELECT 'departments' AS table_name, COUNT(*) AS record_count FROM departments
 UNION ALL SELECT 'users', COUNT(*) FROM users
 UNION ALL SELECT 'locations', COUNT(*) FROM locations
@@ -677,24 +617,19 @@ UNION ALL SELECT 'comments', COUNT(*) FROM comments
 UNION ALL SELECT 'status_history', COUNT(*) FROM status_history
 UNION ALL SELECT 'feedback', COUNT(*) FROM feedback;
 
--- Leave no actor context set for a later operation on the same connection.
 SET @campusfix_changed_by_user_id = NULL;
-
 
 -- =====================================================================
 -- BEGIN CRUD DEMONSTRATIONS: 04_crud_operations.sql
 -- =====================================================================
--- CampusFix CRUD demonstrations for MySQL 9.6.
 -- Safe to run against the populated sample database. The issue CREATE/READ/
 -- UPDATE demonstration is rolled back so it leaves no test issue or history.
--- The DELETE demonstration inserts and deletes only its own unused location.
 
 USE campusfix_db;
 
 SET @campusfix_changed_by_user_id = NULL;
 START TRANSACTION;
 
--- CREATE: the insert trigger creates the initial status-history row.
 INSERT INTO issues
   (reporter_user_id, location_id, category_id, title, description,
    priority, status)
@@ -705,8 +640,6 @@ VALUES
    'normal', 'submitted');
 SET @crud_issue_id = LAST_INSERT_ID();
 
--- Give the temporary issue an assignment so the READ example includes the
--- maintenance recipient and admin creator as well as its lookup records.
 INSERT INTO assignments
   (issue_id, assigned_to_user_id, assigned_by_user_id,
    assignment_status, notes)
@@ -714,7 +647,6 @@ VALUES
   (@crud_issue_id, 21, 11, 'assigned',
    'Temporary assignment for the CRUD relationship demonstration.');
 
--- READ: show the new issue with its reporter, location, and category.
 SELECT i.issue_id, i.title, i.priority, i.status,
        CONCAT(u.first_name, ' ', u.last_name) AS reporter,
        l.campus_name, l.building_name, l.location_name,
@@ -732,7 +664,6 @@ LEFT JOIN users AS assignee ON assignee.user_id = a.assigned_to_user_id
 LEFT JOIN users AS assigner ON assigner.user_id = a.assigned_by_user_id
 WHERE i.issue_id = @crud_issue_id;
 
--- UPDATE: change a meaningful priority attribute and then the status.
 UPDATE issues
 SET priority = 'high'
 WHERE issue_id = @crud_issue_id;
@@ -742,7 +673,6 @@ UPDATE issues
 SET status = 'acknowledged'
 WHERE issue_id = @crud_issue_id AND status = 'submitted';
 
--- The trigger-generated event is visible inside this transaction.
 SELECT i.issue_id, i.priority, i.status, h.previous_status, h.new_status,
        h.changed_by_user_id, h.changed_at
 FROM issues AS i
@@ -750,15 +680,12 @@ JOIN status_history AS h ON h.issue_id = i.issue_id
 WHERE i.issue_id = @crud_issue_id
 ORDER BY h.history_id;
 
--- Remove the temporary issue and its trigger history by rolling back.
 ROLLBACK;
 SET @campusfix_changed_by_user_id = NULL;
 SELECT COUNT(*) AS temporary_issue_rows_after_rollback
 FROM issues
 WHERE title = 'CRUD demonstration issue - temporary projector check';
 
--- DELETE: create a disposable location with no references and delete only that
--- exact row. The unique tuple is available again after this transaction.
 START TRANSACTION;
 INSERT INTO locations
   (location_name, campus_name, building_name, room_number, location_type,
@@ -780,29 +707,22 @@ FROM locations
 WHERE location_id = @crud_location_id;
 COMMIT;
 
--- Users are intentionally not deleted: the user trigger requires deactivation.
-
-
 -- =====================================================================
 -- BEGIN READ-ONLY QUERY COLLECTION: 05_sql_queries.sql
 -- =====================================================================
--- CampusFix operational query collection. These are read-only examples.
 USE campusfix_db;
 
--- 1. Issue list with reporter identity.
 SELECT i.issue_id, i.title, CONCAT(u.first_name, ' ', u.last_name) AS reporter,
        i.priority, i.status, i.reported_at
 FROM issues AS i JOIN users AS u ON u.user_id = i.reporter_user_id
 ORDER BY i.reported_at DESC;
 
--- 2. Issues with location and category details.
 SELECT i.issue_id, i.title, l.campus_name, l.building_name, l.location_name,
        c.category_name
 FROM issues AS i
 JOIN locations AS l ON l.location_id = i.location_id
 JOIN categories AS c ON c.category_id = i.category_id;
 
--- 3. Assignment history with both user roles.
 SELECT a.assignment_id, a.issue_id, i.title, a.assignment_status,
        CONCAT(assignee.first_name, ' ', assignee.last_name) AS maintenance_staff,
        CONCAT(assigner.first_name, ' ', assigner.last_name) AS created_by,
@@ -813,7 +733,6 @@ JOIN users AS assignee ON assignee.user_id = a.assigned_to_user_id
 JOIN users AS assigner ON assigner.user_id = a.assigned_by_user_id
 ORDER BY a.assigned_at DESC;
 
--- 4. Current workload by maintenance worker, including staff with no active work.
 SELECT u.user_id, CONCAT(u.first_name, ' ', u.last_name) AS maintenance_staff,
        COUNT(a.assignment_id) AS active_assignments
 FROM users AS u
@@ -824,31 +743,26 @@ WHERE u.role = 'maintenance_staff'
 GROUP BY u.user_id, u.first_name, u.last_name
 ORDER BY active_assignments DESC, maintenance_staff;
 
--- 5. Aggregate issue counts by status.
 SELECT status, COUNT(*) AS issue_count
 FROM issues
 GROUP BY status
 ORDER BY issue_count DESC, status;
 
--- 6. Aggregate issue counts by category, including categories with no reports.
 SELECT c.category_name, COUNT(i.issue_id) AS issue_count
 FROM categories AS c
 LEFT JOIN issues AS i ON i.category_id = c.category_id
 GROUP BY c.category_id, c.category_name
 ORDER BY issue_count DESC, c.category_name;
 
--- 7. Issue counts by campus and building.
 SELECT l.campus_name, l.building_name, COUNT(i.issue_id) AS issue_count
 FROM locations AS l
 LEFT JOIN issues AS i ON i.location_id = l.location_id
 GROUP BY l.campus_name, l.building_name
 ORDER BY issue_count DESC, l.campus_name, l.building_name;
 
--- 8. Feedback volume and average rating.
 SELECT COUNT(*) AS feedback_count, ROUND(AVG(rating), 2) AS average_rating
 FROM feedback;
 
--- 9. Highest-rated categories (only categories with feedback are included).
 SELECT c.category_name, COUNT(f.feedback_id) AS feedback_count,
        ROUND(AVG(f.rating), 2) AS average_rating
 FROM categories AS c
@@ -857,19 +771,16 @@ JOIN feedback AS f ON f.issue_id = i.issue_id
 GROUP BY c.category_id, c.category_name
 ORDER BY average_rating DESC, feedback_count DESC;
 
--- 10. Ten most recently reported issues.
 SELECT issue_id, title, priority, status, reported_at
 FROM issues
 ORDER BY reported_at DESC
 LIMIT 10;
 
--- 11. Urgent issues that have not been resolved, closed, or rejected.
 SELECT issue_id, title, status, reported_at
 FROM issues
 WHERE priority = 'urgent' AND status NOT IN ('resolved', 'closed', 'rejected')
 ORDER BY reported_at;
 
--- 12. Reporters whose issue count is above the average per registered user.
 SELECT u.user_id, CONCAT(u.first_name, ' ', u.last_name) AS reporter,
        COUNT(i.issue_id) AS reported_issues
 FROM users AS u
@@ -884,7 +795,6 @@ HAVING COUNT(i.issue_id) > (
 )
 ORDER BY reported_issues DESC;
 
--- 13. Categories with more reports than the average category count.
 SELECT c.category_name, COUNT(i.issue_id) AS issue_count
 FROM categories AS c
 LEFT JOIN issues AS i ON i.category_id = c.category_id
@@ -898,7 +808,6 @@ HAVING COUNT(i.issue_id) > (
 )
 ORDER BY issue_count DESC;
 
--- 14. Resolution time summary in hours for resolved issues.
 SELECT COUNT(*) AS resolved_issue_count,
        ROUND(AVG(TIMESTAMPDIFF(HOUR, reported_at, resolved_at)), 2)
          AS average_resolution_hours,
@@ -907,7 +816,6 @@ SELECT COUNT(*) AS resolved_issue_count,
 FROM issues
 WHERE status = 'resolved' AND resolved_at IS NOT NULL;
 
--- 15. Recent issue discussion with authors.
 SELECT c.comment_id, c.issue_id, i.title,
        CONCAT(u.first_name, ' ', u.last_name) AS author,
        c.is_internal, c.comment_text, c.created_at
@@ -917,7 +825,6 @@ JOIN users AS u ON u.user_id = c.user_id
 ORDER BY c.created_at DESC
 LIMIT 20;
 
--- 16. Status change timeline with the user who made each change.
 SELECT h.issue_id, i.title, h.previous_status, h.new_status,
        CONCAT(u.first_name, ' ', u.last_name) AS changed_by, h.changed_at
 FROM status_history AS h
@@ -925,13 +832,11 @@ JOIN issues AS i ON i.issue_id = h.issue_id
 JOIN users AS u ON u.user_id = h.changed_by_user_id
 ORDER BY h.changed_at DESC, h.history_id DESC;
 
--- 17. Assignment outcomes by status.
 SELECT assignment_status, COUNT(*) AS assignment_count
 FROM assignments
 GROUP BY assignment_status
 ORDER BY assignment_count DESC;
 
--- 18. Issues with no current assignment.
 SELECT i.issue_id, i.title, i.status
 FROM issues AS i
 LEFT JOIN assignments AS a
@@ -940,66 +845,47 @@ LEFT JOIN assignments AS a
 WHERE a.assignment_id IS NULL
 ORDER BY i.reported_at DESC;
 
-
 -- =====================================================================
 -- BEGIN INDEX REVIEW AND INDEX CREATION: 06_indexing.sql
 -- =====================================================================
--- CampusFix index review and one justified additional index.
--- Existing indexes are created in 02_create_tables.sql. This script adds one
 -- nonredundant index and is intended to be applied once to the live schema.
 USE campusfix_db;
 
--- Review the indexes already present before adding anything.
 SHOW INDEX FROM issues;
 SHOW INDEX FROM assignments;
 SHOW INDEX FROM comments;
 SHOW INDEX FROM status_history;
 
--- Baseline plan for the global recent-issues feed. Existing composite indexes
--- start with reporter_user_id or status, so neither has reported_at as its
--- leftmost key for this unfiltered ORDER BY.
 EXPLAIN
 SELECT issue_id, title, priority, status, reported_at
 FROM issues
 ORDER BY reported_at DESC
 LIMIT 10;
 
--- Useful for the recent feed and date-window queries in 05_sql_queries.sql.
 -- Do not add another copy: verify this index exists before reapplying manually.
 CREATE INDEX idx_issues_reported_at ON issues (reported_at);
 
--- Compare the optimizer's chosen plan after the index is available.
 EXPLAIN
 SELECT issue_id, title, priority, status, reported_at
 FROM issues
 ORDER BY reported_at DESC
 LIMIT 10;
 
--- Show the access path if the optimizer chooses to use the new index. The
--- tiny coursework dataset may still make a table scan cheaper in the natural
--- plan; FORCE INDEX is illustrative and is not a performance claim.
 EXPLAIN
 SELECT issue_id, title, priority, status, reported_at
 FROM issues FORCE INDEX (idx_issues_reported_at)
 ORDER BY reported_at DESC
 LIMIT 10;
 
--- A covering index is deliberately not created; it would duplicate title and
--- status data and increase write/storage cost for a small read workload.
-
-
 -- =====================================================================
 -- BEGIN COMMIT AND ROLLBACK DEMONSTRATIONS: 07_transactions.sql
 -- =====================================================================
--- CampusFix transaction demonstrations.
 -- COMMIT completes issue 11 and its active assignment atomically.
 -- ROLLBACK demonstrates that both a status and assignment change, including
--- trigger-generated history, are discarded together.
 USE campusfix_db;
 
 SET @campusfix_changed_by_user_id = NULL;
 
--- COMMIT example: capture the known starting state before making changes.
 SELECT i.issue_id, i.status, a.assignment_id, a.assignment_status
 FROM issues AS i
 JOIN assignments AS a ON a.issue_id = i.issue_id
@@ -1018,7 +904,6 @@ WHERE assignment_id = 14 AND assignment_status = 'assigned';
 COMMIT;
 SET @campusfix_changed_by_user_id = NULL;
 
--- Verify the committed status, completion, and trigger-created history event.
 SELECT i.issue_id, i.status, i.resolved_at,
        a.assignment_id, a.assignment_status,
        h.previous_status, h.new_status, h.changed_by_user_id, h.changed_at
@@ -1029,7 +914,6 @@ WHERE i.issue_id = 11
 ORDER BY h.history_id DESC
 LIMIT 1;
 
--- ROLLBACK example: the status trigger inserts history in the same transaction.
 SELECT i.issue_id, i.status, i.priority, a.assignment_status,
        (SELECT COUNT(*) FROM status_history h WHERE h.issue_id = i.issue_id)
          AS history_count_before
@@ -1049,7 +933,6 @@ WHERE assignment_id = 15 AND assignment_status = 'assigned';
 ROLLBACK;
 SET @campusfix_changed_by_user_id = NULL;
 
--- The original values and history count remain unchanged after rollback.
 SELECT i.issue_id, i.status, i.priority, a.assignment_status,
        (SELECT COUNT(*) FROM status_history h WHERE h.issue_id = i.issue_id)
          AS history_count_after
@@ -1058,7 +941,3 @@ JOIN assignments AS a ON a.issue_id = i.issue_id AND a.assignment_id = 15
 WHERE i.issue_id = 12;
 
 -- ACID: InnoDB makes the paired issue/assignment changes atomic, preserves
--- constraints (consistency), isolates each transaction, and retains committed
--- work durably. The status-history trigger participates in the same transaction.
-
-
