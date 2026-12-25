@@ -25,7 +25,14 @@ foreach ($component in $components) {
   [void]$builder.AppendLine("-- =====================================================================")
   [void]$builder.AppendLine("-- BEGIN $($component.Label): $($component.Path)")
   [void]$builder.AppendLine("-- =====================================================================")
-  [void]$builder.AppendLine([IO.File]::ReadAllText($path))
+  $content = [IO.File]::ReadAllText($path)
+  $keepCommentPattern = 'one-time|never replay|intentionally does not use IF NOT EXISTS|inspect campusfix_db|confirming campusfix_db|Foreign keys use RESTRICT|Execute once|Do not rerun|Safe to run|rolled back|Do not INSERT|intended to be applied once|verify this index exists|Do not add another copy|COMMIT completes|ROLLBACK demonstrates|ACID:|same InnoDB|failure rolls back'
+  $content = [regex]::Replace(
+    $content,
+    '(?m)^\s*--(?!.*(?:' + $keepCommentPattern + ')).*(?:\r?\n|$)',
+    ''
+  )
+  [void]$builder.AppendLine($content)
   [void]$builder.AppendLine()
 }
 
